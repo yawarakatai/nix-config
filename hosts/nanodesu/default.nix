@@ -5,5 +5,6 @@
     ./hardware.nix
     ./system.nix
     ../../modules/laptop/den.nix
+    ../../modules/syncthing/identity.nix
   ];
 }
