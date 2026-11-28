@@ -1,4 +1,12 @@
-{ config, ... }:
+{ config, pkgs, ... }:
+
+let
+  # The same derivation the nvidia module puts on PATH; referencing it rather
+  # than system.path keeps the unit from changing whenever any package does.
+  nvidiaSmi = pkgs.callPackage ../../modules/hardware/gpu/nvidia-smi.nix {
+    nvidia = config.hardware.nvidia.package;
+  };
+in
 
 {
   imports = [
@@ -16,7 +24,7 @@
     wantedBy = [ "multi-user.target" ];
     serviceConfig = {
       Type = "oneshot";
-      ExecStart = "${config.system.path}/bin/nvidia-smi --id=0 --power-limit=320";
+      ExecStart = "${nvidiaSmi}/bin/nvidia-smi --id=0 --power-limit=320";
       RemainAfterExit = true;
     };
   };
