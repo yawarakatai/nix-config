@@ -5,7 +5,8 @@
 - Steam's **Switch to Desktop** opens Niri; logging out (`Mod+Escape`) returns
   to Gaming Mode.
 - Both sessions prefer the internal `eDP-1` display; external displays remain
-  available. Niri places the external display above the internal panel.
+  available. Niri places the external display above the internal panel, with `eDP-1`
+  centred horizontally under it.
 - `eDP-1` (7-inch 1920x1080) runs at scale 1.5 in Niri (logical 1280x720), since
   1.0 was too small to read handheld; 2.0 (960x540) was rejected as too cramped
   for desktop dialogs. Noctalia's `ui.scale` is 4/3 so the shell on `eDP-1`
