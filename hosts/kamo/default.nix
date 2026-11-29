@@ -6,5 +6,6 @@
     ./system.nix
     ../../modules/laptop/den.nix
     ../../modules/gaming/jovian.nix
+    ../../modules/syncthing/identity.nix
   ];
 }
