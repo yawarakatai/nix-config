@@ -83,7 +83,7 @@ in
         width = 1920;
         height = 1080;
         refresh = 59.999;
-        scale = 1.0;
+        scale = 1.5;
         vrr = true;
         position = {
           x = 0;
@@ -109,6 +109,7 @@ in
       url = "https://w.wallhaven.cc/full/ly/wallhaven-lyje9y.png";
       hash = "sha256-HfFfdim6S7KLhB2T7YT6b1RawA0tmaPGxk4QF27PB8o=";
     };
-    ui.scale = 2.0;
+    # Global, so it also applies to DP-2; see README.md.
+    ui.scale = 4.0 / 3.0;
   };
 }
