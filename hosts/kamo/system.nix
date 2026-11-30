@@ -6,6 +6,7 @@
 }:
 
 let
+  edp = config.my.display.outputs."eDP-1";
   dp2 = config.my.display.outputs."DP-2";
 in
 {
@@ -85,8 +86,9 @@ in
         refresh = 59.999;
         scale = 1.5;
         vrr = true;
+        # Centred under DP-2 in logical pixels, so it follows either scale.
         position = {
-          x = 0;
+          x = builtins.floor ((dp2.width / dp2.scale - edp.width / edp.scale) / 2);
           y = 0;
         };
       };
