@@ -146,7 +146,7 @@ the portable shell (see [portable.md](portable.md)).
 | NixOS login shell and global shell initialization        | `modules/core/users.nix`                                 |
 | User-facing shell settings                               | `modules/home/shell/`                                    |
 | Default kernel (`dayo` overrides it in `hardware.nix`)   | `modules/core/boot.nix`                                  |
-| Input method: fcitx5 with Mozc; karukan as a trial       | `modules/core/i18n.nix`, `modules/input/karukan/`        |
+| Input method: fcitx5 with karukan                        | `modules/core/i18n.nix`, `modules/input/karukan/`        |
 | Portable shell tools                                     | `modules/profiles/home/portable.nix`                     |
 | How the portable shell finds their configuration         | `modules/flake/portable.nix`                             |
 | `desuwa`'s headless Remote Play host                     | `modules/gaming/headless-host.nix`                       |
