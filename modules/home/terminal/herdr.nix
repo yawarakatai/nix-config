@@ -4,8 +4,8 @@
   home.packages = [ pkgs.herdr ];
 
   # Colemak-DH bindings that follow Ghostty's tabs (alt+n/o/t) and Niri's
-  # workspaces (Mod+Y/U). Pane bindings stay at herdr's defaults: panes are
-  # rarely used, so moving them would only displace more defaults.
+  # workspaces (Mod+Y/U). Pane navigation stays at herdr's defaults: panes are
+  # rarely used, so moving it would only displace more defaults.
   xdg.configFile."herdr/config.toml".source = (pkgs.formats.toml { }).generate "herdr-config.toml" {
     # The config file is a read-only store link; onboarding would try to
     # write `onboarding = false` into it.
@@ -19,6 +19,13 @@
       next_workspace = "prefix+u";
       # Displaced from prefix+o by next_tab.
       open_notification_target = "prefix+a";
+      # q closes, as Ghostty's alt+q (close_surface) and Helix's space q do:
+      # close_pane also closes its tab when it is the last pane, like
+      # close_surface. Closing the last tab of a workspace still asks first
+      # (confirm_close), so only detach, the harmless action, moves to x.
+      close_pane = "prefix+q";
+      close_tab = "prefix+shift+q";
+      detach = "prefix+x";
     };
   };
 }
