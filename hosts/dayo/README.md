@@ -97,8 +97,14 @@ Build on `dayo` itself, because only `root` is a trusted Nix user, but deploy
 from another host, since a checkout on `dayo` is lost at reboot:
 
 ```bash
-nixos-rebuild switch --flake .#dayo --target-host dayo --build-host dayo --ask-sudo-password
+nixos-rebuild test --flake .#dayo --target-host dayo --build-host dayo --ask-sudo-password
 ```
+
+`test` activates the new generation without making it the boot default, so a
+reboot, including one by the watchdog, returns to the previous generation.
+Check that IPv4 and IPv6 sites load, names resolve, and `ssh dayo` works, then
+run the same command with `switch` to keep it. `nix run .#diff-config -- <rev>`
+shows beforehand what changes on `dayo`.
 
 Devicetree and interface-name changes take effect only at boot: deploy them
 with `nixos-rebuild boot` instead of `switch`, then reboot with a console
