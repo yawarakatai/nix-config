@@ -51,9 +51,9 @@ in
           yubikey
           // {
             hostKeyAlias = host;
+            # dayo is the router, so its LAN address is fixed; the others answer mDNS.
+            hostname = if host == "dayo" then "192.168.1.1" else "${host}.local";
           }
-          # dayo is the router, so its LAN address is fixed.
-          // lib.optionalAttrs (host == "dayo") { hostname = "192.168.1.1"; }
         ) installedHosts
         // {
           "*" = {
