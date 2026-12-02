@@ -40,12 +40,33 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-8ZTSUmv4JmIrxbr3wH51Ja2b3i3GOJbNkpBFKDpK7M0=";
   };
 
+  # The default main and light models, which karukan would otherwise download
+  # from Hugging Face on first start, pinned to a repository commit. Both
+  # repositories ship the same tokenizer.json.
+  modelSmall = fetchurl {
+    url = "https://huggingface.co/togatogah/jinen-v2-small.gguf/resolve/3461d0573ab447985badde3174165b967d06076c/jinen-v2-small-Q8_0.gguf";
+    hash = "sha256-IV/lpRP//cfJVwqL8a1FQ52A3H2ysvQ6HFXyj/yfupk=";
+  };
+  modelXsmall = fetchurl {
+    url = "https://huggingface.co/togatogah/jinen-v2-xsmall.gguf/resolve/3910fd01bf4ba86eca89617f18db9b0c1c5b2283/jinen-v2-xsmall-Q8_0.gguf";
+    hash = "sha256-vHWgJRK9uypHhv7CgaV9TVisPC8RjDopwqm0HypImLc=";
+  };
+  tokenizer = fetchurl {
+    url = "https://huggingface.co/togatogah/jinen-v2-small.gguf/resolve/3461d0573ab447985badde3174165b967d06076c/tokenizer.json";
+    hash = "sha256-R3yRp4i/l+ftmTpEQc+yxNYAM+UFreF9bDZ7wJ7W5ro=";
+  };
+
   # The embedded default config is merged under the user's config.toml, so
-  # pointing it at the store keeps dict_path overridable there.
+  # pointing it at the store keeps dict_path and the models overridable there.
+  # A local model path needs tokenizer.json in the same directory.
   postPatch = ''
     substituteInPlace karukan-im/core/config/default.toml \
       --replace-fail '[conversion]' "[conversion]
-    dict_path = \"$out/share/karukan/dict.bin\""
+    dict_path = \"$out/share/karukan/dict.bin\"" \
+      --replace-fail 'jinen-v2-small-q8 = { repo = "togatogah/jinen-v2-small.gguf", filename = "jinen-v2-small-Q8_0.gguf" }' \
+        "jinen-v2-small-q8 = \"$out/share/karukan/models/jinen-v2-small/jinen-v2-small-Q8_0.gguf\"" \
+      --replace-fail 'jinen-v2-xsmall-q8 = { repo = "togatogah/jinen-v2-xsmall.gguf", filename = "jinen-v2-xsmall-Q8_0.gguf" }' \
+        "jinen-v2-xsmall-q8 = \"$out/share/karukan/models/jinen-v2-xsmall/jinen-v2-xsmall-Q8_0.gguf\""
   '';
 
   # CMake drives the cargo build of the Rust library from the workspace root.
@@ -78,6 +99,11 @@ stdenv.mkDerivation (finalAttrs: {
   postInstall = ''
     mkdir -p $out/share/karukan
     tar -xzf $dict -C $out/share/karukan dict.bin
+    install -Dm444 $modelSmall $out/share/karukan/models/jinen-v2-small/jinen-v2-small-Q8_0.gguf
+    install -Dm444 $modelXsmall $out/share/karukan/models/jinen-v2-xsmall/jinen-v2-xsmall-Q8_0.gguf
+    for m in small xsmall; do
+      install -Dm444 $tokenizer $out/share/karukan/models/jinen-v2-$m/tokenizer.json
+    done
   '';
 
   meta = {

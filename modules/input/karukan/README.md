@@ -29,9 +29,14 @@ karukan as the default; `home.nix` writes `~/.config/karukan-im/config.toml`.
 - The system dictionary is the prebuilt `dict.tgz` of the v0.1.0 release,
   installed in the package and set as the default `dict_path`. Verified: its
   KRKN format version (1) is unchanged on the pinned commit.
-- Models are not packaged: karukan downloads the default jinen-v2 models from
-  Hugging Face on first start and caches them in the user's home. Packaging
-  them is worth it only if karukan is kept.
+- The default models (jinen-v2-small and jinen-v2-xsmall, Q8_0, about
+  150 MB) are packaged, pinned to a Hugging Face commit, and set as local paths
+  in the default config, so no host downloads them on first start. Update the
+  commits and hashes together; `--replace-fail` breaks the build if upstream
+  renames the default model entries. Verified on the packaged addon: with no
+  network and an empty `HOME`, both models load from the store and convert,
+  and nothing is written to `~/.cache/huggingface`, while the unpackaged build
+  tried to download them.
 - Learning is capped at 8-character surfaces (`[learning] max_surface_chars`,
   default 50). Live conversion commits whole clauses, and the learning cache
   ranks above the model and offers prefix matches, so learned one-off
@@ -47,8 +52,8 @@ karukan as the default; `home.nix` writes `~/.config/karukan-im/config.toml`.
 
 ## Open
 
-- Behavior on a fresh host, including the first model download and whether
-  the system profile makes karukan the default, has not been tested.
+- Not yet tested on a fresh host whether the system profile makes karukan the
+  default.
 - Not yet checked how fcitx5 treats the `mozc` entry left in existing user
   profiles now that Mozc is gone; removing it in fcitx5's configuration is
   harmless either way.
