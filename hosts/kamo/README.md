@@ -32,6 +32,12 @@
   is still undetermined: `output_bpc` prints no `Current:` line and the DTN log
   does not show the DIO encoder's format. The monitor's OSD signal info is the
   next thing to check.
+- In Niri, Noctalia's idle `screen_off` behavior turns all displays off after
+  5 minutes and back on at the next input (Noctalia 5.6's native action, so no
+  swayidle). It does not lock. It is Niri-only, since Noctalia does not run in
+  Gaming Mode, where Steam's own display settings apply; with the display
+  manager stopped, the console stays lit (see Coding agents). Idle inhibitors
+  and Noctalia's caffeine toggle suspend it. Not yet verified on the device.
 - InputPlumber stays on Jovian's pin (0.78.0, which also matches SteamOS 3.8's
   package). It is in no binary cache, so every nixpkgs update rebuilds it;
   Jovian records no reason for the pin, and nixpkgs had reached 0.85.0.

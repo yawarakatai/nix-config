@@ -14,7 +14,16 @@
     ../../../modules/home/terminal/herdr.nix
   ];
 
-  programs.noctalia.settings.wallpaper.enabled = false;
+  programs.noctalia.settings = {
+    wallpaper.enabled = false;
+
+    # Defining any behavior drops Noctalia's seeded (disabled) lock entry,
+    # which is intended: kamo only turns the displays off.
+    idle.behavior.screen-off = {
+      timeout = 300;
+      action = "screen_off";
+    };
+  };
 
   # Gaming Mode also starts graphical-session.target; keep the desktop shell
   # and other Home Manager Wayland services attached only to Niri.
