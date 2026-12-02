@@ -9,9 +9,7 @@ let
   repoUrl = "https://github.com/yawarakatai/nix-config.git";
 in
 {
-  home.file."nix-config" = {
-    source = config.lib.file.mkOutOfStoreSymlink repoDir;
-  };
+  programs.zsh.dirHashes.nix = repoDir;
 
   home.activation.bootstrapNixConfig = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
     repo=${lib.escapeShellArg repoDir}

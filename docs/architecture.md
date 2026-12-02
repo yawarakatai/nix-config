@@ -145,6 +145,7 @@ the portable shell (see [portable.md](portable.md)).
 | Profile aggregation                                      | `modules/profiles/`                                      |
 | NixOS login shell and global shell initialization        | `modules/core/users.nix`                                 |
 | User-facing shell settings                               | `modules/home/shell/`                                    |
+| Desktop checkout of this repo and its `~nix` shortcut    | `modules/home/nix-config.nix`                            |
 | Default kernel (`dayo` overrides it in `hardware.nix`)   | `modules/core/boot.nix`                                  |
 | Input method: fcitx5 with karukan                        | `modules/core/i18n.nix`, `modules/input/karukan/`        |
 | Portable shell tools                                     | `modules/profiles/home/portable.nix`                     |
@@ -159,6 +160,10 @@ the portable shell (see [portable.md](portable.md)).
 | Keep a host's Syncthing device ID across reinstalls      | `modules/syncthing/identity.nix` (see security.md)       |
 | Evaluated host and `flake.lock` invariants (nix-unit)    | `modules/flake/tests.nix`                                |
 | Checks that build or boot something, such as VM tests    | `modules/flake/checks.nix`                               |
+
+The checkout lives at `~/.config/nix-config`, where `nh` expects it. zsh
+names it `~nix` (`cd ~nix`, or just `~nix` with `auto_cd`) instead of a
+`~/nix-config` symlink, so the prompt and `pwd` show one path for it.
 
 Display outputs are set with `my.display.outputs`, keyed by output name; set
 `enable = false` to keep a known external display disabled. The wallpaper,
