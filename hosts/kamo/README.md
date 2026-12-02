@@ -7,17 +7,16 @@
 - Both sessions prefer the internal `eDP-1` display; external displays remain
   available. Niri places the external display above the internal panel, with `eDP-1`
   centred horizontally under it.
-- `eDP-1` (7-inch 1920x1080) runs at scale 1.5 in Niri (logical 1280x720), since
-  1.0 was too small to read handheld; 2.0 (960x540) was rejected as too cramped
-  for desktop dialogs. Noctalia's `ui.scale` is 4/3 so the shell on `eDP-1`
-  keeps its former effective size (1.5 × 4/3 = 2.0). It feeds both
-  `accessibility.ui_scale` (panels, OSD, notifications) and `bar.main.scale`;
-  in Noctalia 5.6 the bar uses only its own scale, so the two do not multiply
-  (verified in its source). Both are global, so on `DP-2` (scale 1.0) the shell
-  shrinks from 2.0 to 4/3; the bar alone could take a per-monitor override
-  (`bar.main.monitor.<name>.scale`) if that is too small. X11 apps under
-  Xwayland, such as the desktop Steam client, are upscaled on `eDP-1` and look
-  soft.
+- `eDP-1` (7-inch 1920x1080) runs at scale 1.0 in Niri, with Noctalia's
+  `ui.scale` at 2.0. Scale 1.5 (logical 1280x720, with `ui.scale` 4/3 to keep
+  the shell's effective size) was used from November 2026 and reverted in
+  December 2026: it enlarged everything too much, leaving too little room for
+  various terminal tools to lay out cleanly; 2.0 (960x540) was rejected as too cramped for desktop
+  dialogs. `ui.scale` feeds both `accessibility.ui_scale` (panels, OSD,
+  notifications) and `bar.main.scale`; in Noctalia 5.6 the bar uses only its
+  own scale, so the two do not multiply (verified in its source). Both are
+  global and also apply on `DP-2`; the bar alone could take a per-monitor
+  override (`bar.main.monitor.<name>.scale`).
 - The external `DP-2` runs a custom 3840x2160@120 mode at the default bit
   depth. Its `max-bpc 10` was dropped in November 2026 because niri has no
   `max-bpc` in any release up to v26.04 (verified: `niri validate` 26.04

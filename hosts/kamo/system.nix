@@ -84,7 +84,7 @@ in
         width = 1920;
         height = 1080;
         refresh = 59.999;
-        scale = 1.5;
+        scale = 1.0;
         vrr = true;
         # Centred under DP-2 in logical pixels, so it follows either scale.
         position = {
@@ -109,6 +109,6 @@ in
     };
     wallpaper.fallbackColor = "#000000";
     # Global, so it also applies to DP-2; see README.md.
-    ui.scale = 4.0 / 3.0;
+    ui.scale = 2.0;
   };
 }
