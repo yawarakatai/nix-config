@@ -107,10 +107,7 @@ in
         };
       };
     };
-    wallpaper.image = pkgs.fetchurl {
-      url = "https://w.wallhaven.cc/full/ly/wallhaven-lyje9y.png";
-      hash = "sha256-HfFfdim6S7KLhB2T7YT6b1RawA0tmaPGxk4QF27PB8o=";
-    };
+    wallpaper.fallbackColor = "#000000";
     # Global, so it also applies to DP-2; see README.md.
     ui.scale = 4.0 / 3.0;
   };

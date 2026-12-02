@@ -14,6 +14,8 @@
     ../../../modules/home/services/ura.nix
   ];
 
+  programs.noctalia.settings.wallpaper.enabled = false;
+
   # Gaming Mode also starts graphical-session.target; keep the desktop shell
   # and other Home Manager Wayland services attached only to Niri.
   wayland.systemd.target = "niri.service";
