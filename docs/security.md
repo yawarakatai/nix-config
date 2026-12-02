@@ -99,11 +99,6 @@ re-encrypting alone protects only future values.
 - `sshd` accepts public keys only, refuses root, and sets
   `PubkeyAuthOptions verify-required`, so a FIDO key used without a PIN is
   refused. Non-FIDO keys, such as backup clients' host keys, are unaffected.
-- On `kamo`, the coding agents' `agent` account takes the same YubiKey keys,
-  but sshd reads only its declared keys (`/etc/ssh/authorized_keys.d/agent`),
-  so an agent cannot plant a login key in its own home. The account holds no
-  secrets or push credentials and has no sudo; it can still read whatever
-  world-readable files and network services every user can reach.
 - Host keys come from `install-host` and survive reinstalls. The SSH client
   pins them in `~/.ssh/known_hosts_managed` with a per-host `HostKeyAlias`, so
   `ssh -o HostKeyAlias=<host> <address>` verifies a host whose DHCP address

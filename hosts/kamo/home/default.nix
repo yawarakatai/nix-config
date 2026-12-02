@@ -3,7 +3,11 @@
 {
   # The nixpkgs "Unsupported Environment" alert opens first and the first-run
   # onboarding dialog then covers it, leaving the window unresponsive.
-  home.packages = [ (pkgs.bottles.override { removeWarningPopup = true; }) ];
+  home.packages = [
+    (pkgs.bottles.override { removeWarningPopup = true; })
+    # Agent multiplexer for coding agents run over SSH; see ../README.md.
+    pkgs.herdr
+  ];
 
   imports = [
     ../../../modules/profiles/home/desktop.nix

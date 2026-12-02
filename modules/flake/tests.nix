@@ -296,20 +296,6 @@ in
           };
         };
 
-        "test the agent account is unprivileged, outlives logins, and ignores planted keys" = {
-          expr = {
-            inherit (config.users.users.agent) linger extraGroups;
-            sshdMatch = lib.hasInfix "Match User agent\n  AuthorizedKeysFile /etc/ssh/authorized_keys.d/%u" config.services.openssh.extraConfig;
-            trusted = lib.elem "agent" config.nix.settings.trusted-users;
-          };
-          expected = {
-            linger = true;
-            extraGroups = [ ];
-            sshdMatch = true;
-            trusted = false;
-          };
-        };
-
         "test keeps InputPlumber without loading the unused BMI323 IMU driver" = {
           expr = {
             inputplumber = config.services.inputplumber.enable;

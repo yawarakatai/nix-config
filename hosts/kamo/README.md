@@ -57,31 +57,34 @@
   NixOS generation rollback does not roll back Steam's files in the home directory.
 
 Both modes share the same account and files. Autologin bypasses login-password
-entry. Run long-running agents as the `agent` user (see below).
+entry. Run long-running agents in `herdr` (see below) to survive logout.
 
 ## Coding agents
 
 `kamo` doubles as a home build machine for coding agents (Claude Code) working
-on a Lean project. Chosen in December 2026 for its 8-core Zen 4 at a low power
-limit; the 16 GB of RAM (about 15 GB usable) is expected to be the tighter
-limit for parallel Lean builds.
+on a Lean project, reached with `ssh kamo`. Chosen in December 2026 for its
+8-core Zen 4 at a low power limit; the 16 GB of RAM (about 15 GB usable) is
+expected to be the tighter limit for parallel Lean builds.
 
-- Agents run as the separate `agent` user (`modules/agent/system.nix`): no
-  password, no `wheel`, not a Nix trusted user, and none of the desktop user's
-  secrets (agenix files, YubiKey key handles, `gh` token, Syncthing). Log in
-  with `ssh agent@kamo` (YubiKey). Its git commits use the usual identity; it
-  holds no push credentials, so push from the desktop account or another host.
-- Run agents inside `herdr` (in nixpkgs, 0.9.x at adoption, so still young).
-  `agent` lingers and logind keeps processes after logout, so sessions
-  survive both SSH disconnects and the Gaming Mode/Niri switch.
-- Lean toolchains come from `elan`, following each project's `lean-toolchain`.
-- Claude Code needs a one-time `claude` login as `agent`; its settings come from
-  `modules/home/dev/claude-code.nix`, shared with the desktop user.
+- Agents run as the desktop user inside `herdr` (in nixpkgs, 0.9.x at adoption,
+  so still young). logind keeps processes after logout
+  (`KillUserProcesses=false`), so sessions should survive SSH disconnects and
+  the Gaming Mode/Niri switch; not yet verified on the device.
+- A separate unprivileged `agent` account was built and dropped in December
+  2026: the desktop user's secrets are already guarded (YubiKey handles need
+  the key, PIN, and touch; `gh` is read-only; pushes need a touch; Claude Code
+  denies `/run/agenix`), and desktops already run Claude as that user, while a
+  second account duplicated logins, repositories, and tools and could not push.
+  The remaining risk is agents writing anywhere in the home directory, so keep
+  agent repositories outside Syncthing folders, where mistakes would spread to
+  other devices. Claude Code's sandbox is the next step if that is not enough.
+- Lean is not installed for the user (no elan); projects bring their own
+  toolchain, for example through a dev shell.
 - Gaming Mode keeps gamescope and Steam running and Steam may suspend on idle,
-  which drops SSH. While agents work, stop the graphical session from the
-  desktop account with `sudo systemctl stop display-manager`; `start` (or a
-  reboot) returns to Gaming Mode. With it stopped the console stays lit, since
-  console blanking is off (`consoleblank=0`).
+  which drops SSH. While agents work, stop the graphical session with
+  `sudo systemctl stop display-manager`; `start` (or a reboot) returns to
+  Gaming Mode. With it stopped the console stays lit, since console blanking is
+  off (`consoleblank=0`).
 - Not yet measured: Gaming Mode's idle cost in RAM and power against a stopped
   display manager, and Lean build time and energy at each power limit
   (SPL 7–25 W via asus-armoury; 15/20/25 W at the balanced profile). Decide on
