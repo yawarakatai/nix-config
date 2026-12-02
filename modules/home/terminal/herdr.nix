@@ -17,6 +17,8 @@
       new_tab = "prefix+t";
       previous_workspace = "prefix+y";
       next_workspace = "prefix+u";
+      # Niri's Mod+Return and Ghostty's alt+enter open a new window.
+      new_workspace = "prefix+enter";
       # Displaced from prefix+o by next_tab.
       open_notification_target = "prefix+a";
       # q closes, as Ghostty's alt+q (close_surface) and Helix's space q do:
