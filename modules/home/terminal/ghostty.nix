@@ -64,6 +64,10 @@ lib.mkMerge [
           # Window
           "alt+enter=new_window"
           "alt+q=close_surface"
+
+          # Ghostty's default toggles fullscreen; pass ctrl+enter through to
+          # the program instead (newline in Claude Code and similar prompts).
+          "ctrl+enter=unbind"
         ];
       };
     };
