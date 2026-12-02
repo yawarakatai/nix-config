@@ -82,6 +82,11 @@
       # stops the drift is untested.
       language = "japanese";
 
+      # Classic renderer: fullscreen draws on the alternate screen, so the
+      # conversation never reaches Ghostty's scrollback and its scroll
+      # shortcuts stop working. New installs default to fullscreen.
+      tui = "default";
+
       # Synced from the claude.ai account and never used; their descriptions
       # cost ~2.4k tokens of context every session.
       skillOverrides = lib.genAttrs (map (s: "anthropic-skills:${s}") [
