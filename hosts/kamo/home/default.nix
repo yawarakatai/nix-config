@@ -5,13 +5,13 @@
   # onboarding dialog then covers it, leaving the window unresponsive.
   home.packages = [
     (pkgs.bottles.override { removeWarningPopup = true; })
-    # Agent multiplexer for coding agents run over SSH; see ../README.md.
-    pkgs.herdr
   ];
 
   imports = [
     ../../../modules/profiles/home/desktop.nix
     ../../../modules/home/services/ura.nix
+    # Agent multiplexer for coding agents run over SSH; see ../README.md.
+    ../../../modules/home/terminal/herdr.nix
   ];
 
   programs.noctalia.settings.wallpaper.enabled = false;

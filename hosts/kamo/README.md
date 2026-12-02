@@ -70,6 +70,18 @@ expected to be the tighter limit for parallel Lean builds.
   so still young). logind keeps processes after logout
   (`KillUserProcesses=false`), so sessions should survive SSH disconnects and
   the Gaming Mode/Niri switch; not yet verified on the device.
+- herdr's configuration lives in `modules/home/terminal/herdr.nix`. Its
+  bindings follow Ghostty's tabs (`prefix+n`/`o`/`t`) and Niri's workspaces
+  (`prefix+y`/`u`); panes keep herdr's defaults because they are rarely used.
+  `herdr config check` reported no conflicts with the remaining defaults (it
+  does report a deliberate clash). A live run could not be tested in the agent
+  sandbox, where herdr's server never became ready. The config file is a
+  read-only store link, so onboarding is disabled in it; whether the settings
+  screen (`prefix+s`) can save there is untested.
+- A herdr workspace is only a group of tabs with a working directory, not a
+  separate checkout: agents on one repository share its working tree unless
+  started from a herdr worktree (`prefix+shift+g`, `herdr worktree create`),
+  which creates a Git worktree under `~/.herdr/worktrees`.
 - A separate unprivileged `agent` account was built and dropped in December
   2026: the desktop user's secrets are already guarded (YubiKey handles need
   the key, PIN, and touch; `gh` is read-only; pushes need a touch; Claude Code
