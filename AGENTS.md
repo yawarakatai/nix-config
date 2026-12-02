@@ -34,6 +34,7 @@ Encrypted `.age` files, SSH public keys, and generated hardware configurations a
 - Desktop or system changes: also `nh os build -H desuwa`.
 - Refactors meant to preserve behavior: also `nix run .#diff-config -- <base-rev>` (default `HEAD`); every output must report `same`. For intended changes, check that its `nix-diff` output touches only what you meant to change.
 - Changes to the portable shell or the Home Manager modules it uses: also check that its tools still read their configuration (see `docs/portable.md`).
+- Run long commands (`nix flake check`, `nh os build`, `diff-config`) as background tasks where the agent harness supports them, rather than blocking in the foreground.
 
 ## Documentation
 
