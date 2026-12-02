@@ -51,6 +51,8 @@ in
           yubikey
           // {
             hostKeyAlias = host;
+            # The hosts' account (modules/flake/nixos.nix); the local user differs in the portable shell.
+            user = "yawarakatai";
             # dayo is the router, so its LAN address is fixed; the others answer mDNS.
             hostname = if host == "dayo" then "192.168.1.1" else "${host}.local";
           }
