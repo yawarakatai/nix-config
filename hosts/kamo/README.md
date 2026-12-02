@@ -33,6 +33,24 @@
   is still undetermined: `output_bpc` prints no `Current:` line and the DTN log
   does not show the DIO encoder's format. The monitor's OSD signal info is the
   next thing to check.
+- InputPlumber stays on Jovian's pin (0.78.0, which also matches SteamOS 3.8's
+  package). It is in no binary cache, so every nixpkgs update rebuilds it;
+  Jovian records no reason for the pin, and nixpkgs had reached 0.85.0.
+  Switching to nixpkgs' 0.85.0 was tried in December 2026 and reverted:
+  - It hides the devices it takes over with `setfacl`, which the nixpkgs
+    module leaves off the service's PATH ("Unable to determine setfacl command
+    location"), so Steam listed both the raw ASUS pad and InputPlumber's
+    virtual one. Adding `acl` to `systemd.services.inputplumber.path` fixed
+    that.
+  - Its `50-rog_ally.yaml` passes only an allow-list of MCU keys, which has
+    F14/F15 (what its own driver assigns to M2/M1) but not the F18 that
+    `ally-back-buttons` programs for M1. F14/F15 are MCU keycodes 0x10/0x18.
+  - Even so, the composite device kept only the Xbox pad (event9): the MCU
+    keyboard (event2/event5) never stayed attached, so the home-area buttons
+    and M1/M2 did not respond. Its hidraw source also fails with "Device is
+    not using the asus_rog_ally driver" on mainline hid-asus; whether that
+    drops the evdev sources was not determined (it needs a `RUST_LOG=debug`
+    run). Revisit when Jovian moves past 0.78.0.
 - Set the charging limit in Steam's UI; no boot/resume service forces it to 80%.
 - Steam's vendor short-session auto-repair is inhibited: quick desktop switches
   can trigger it and overwrite the self-updated client with an old bootstrap.
