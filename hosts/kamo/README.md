@@ -57,4 +57,47 @@
   NixOS generation rollback does not roll back Steam's files in the home directory.
 
 Both modes share the same account and files. Autologin bypasses login-password
-entry. Keep long-running agents in tmux or on another host to survive logout.
+entry. Run long-running agents in `herdr` (see below) to survive logout.
+
+## Coding agents
+
+`kamo` doubles as a home build machine for coding agents (Claude Code) working
+on a Lean project, reached with `ssh kamo`. Chosen in December 2026 for its
+8-core Zen 4 at a low power limit; the 16 GB of RAM (about 15 GB usable) is
+expected to be the tighter limit for parallel Lean builds.
+
+- Agents run as the desktop user inside `herdr` (in nixpkgs, 0.9.x at adoption,
+  so still young). logind keeps processes after logout
+  (`KillUserProcesses=false`), so sessions should survive SSH disconnects and
+  the Gaming Mode/Niri switch; not yet verified on the device.
+- herdr's configuration lives in `modules/home/terminal/herdr.nix`. Its
+  bindings follow Ghostty's tabs (`prefix+n`/`o`/`t`) and Niri's workspaces
+  (`prefix+y`/`u`); panes keep herdr's defaults because they are rarely used.
+  `herdr config check` reported no conflicts with the remaining defaults (it
+  does report a deliberate clash). A live run could not be tested in the agent
+  sandbox, where herdr's server never became ready. The config file is a
+  read-only store link, so onboarding is disabled in it; whether the settings
+  screen (`prefix+s`) can save there is untested.
+- A herdr workspace is only a group of tabs with a working directory, not a
+  separate checkout: agents on one repository share its working tree unless
+  started from a herdr worktree (`prefix+shift+g`, `herdr worktree create`),
+  which creates a Git worktree under `~/.herdr/worktrees`.
+- A separate unprivileged `agent` account was built and dropped in December
+  2026: the desktop user's secrets are already guarded (YubiKey handles need
+  the key, PIN, and touch; `gh` is read-only; pushes need a touch; Claude Code
+  denies `/run/agenix`), and desktops already run Claude as that user, while a
+  second account duplicated logins, repositories, and tools and could not push.
+  The remaining risk is agents writing anywhere in the home directory, so keep
+  agent repositories outside Syncthing folders, where mistakes would spread to
+  other devices. Claude Code's sandbox is the next step if that is not enough.
+- Lean is not installed for the user (no elan); projects bring their own
+  toolchain, for example through a dev shell.
+- Gaming Mode keeps gamescope and Steam running and Steam may suspend on idle,
+  which drops SSH. While agents work, stop the graphical session with
+  `sudo systemctl stop display-manager`; `start` (or a reboot) returns to
+  Gaming Mode. With it stopped the console stays lit, since console blanking is
+  off (`consoleblank=0`).
+- Not yet measured: Gaming Mode's idle cost in RAM and power against a stopped
+  display manager, and Lean build time and energy at each power limit
+  (SPL 7–25 W via asus-armoury; 15/20/25 W at the balanced profile). Decide on
+  a headless boot entry and a fixed power limit from those numbers.

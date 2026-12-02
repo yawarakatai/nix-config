@@ -3,12 +3,18 @@
 {
   # The nixpkgs "Unsupported Environment" alert opens first and the first-run
   # onboarding dialog then covers it, leaving the window unresponsive.
-  home.packages = [ (pkgs.bottles.override { removeWarningPopup = true; }) ];
+  home.packages = [
+    (pkgs.bottles.override { removeWarningPopup = true; })
+  ];
 
   imports = [
     ../../../modules/profiles/home/desktop.nix
     ../../../modules/home/services/ura.nix
+    # Agent multiplexer for coding agents run over SSH; see ../README.md.
+    ../../../modules/home/terminal/herdr.nix
   ];
+
+  programs.noctalia.settings.wallpaper.enabled = false;
 
   # Gaming Mode also starts graphical-session.target; keep the desktop shell
   # and other Home Manager Wayland services attached only to Niri.
