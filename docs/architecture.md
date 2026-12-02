@@ -18,6 +18,7 @@ hosts/<host>/
   home/default.nix         # Home Manager host-only additions
   README.md                # optional operational notes
 modules/
+  agent/                   # unprivileged SSH-only account for coding agents (system.nix)
   flake/                   # flake-parts entry modules: hosts, portable shell, checks, nix-unit tests, dev shell, packages (install-host, diff-config)
   profiles/                # aggregators only (system/, home/)
   core/                    # boot, Nix, users, locale, and networking for every host
@@ -44,8 +45,10 @@ imports in `hosts/<host>/default.nix`. System profiles build on each other:
 `kamo`), and `laptop` (`nanodesu`).
 
 Home Manager profiles: `default.nix` holds shared basics, `desktop.nix` adds
-desktop, development, and SSH features, and `portable.nix` lists the tools of
-the portable shell (see [portable.md](portable.md)).
+desktop, development, and SSH features, `agent.nix` is the `agent` account's
+(development tools, Claude Code, herdr, and elan, without SSH identities, `gh`,
+or Syncthing), and `portable.nix` lists the tools of the portable shell (see
+[portable.md](portable.md)).
 
 ## Ownership
 
@@ -152,6 +155,7 @@ the portable shell (see [portable.md](portable.md)).
 | `desuwa`'s headless Remote Play host                     | `modules/gaming/headless-host.nix`                       |
 | Niri settings shared by the desktops                     | `modules/desktop/niri/home/`                             |
 | `kamo` gaming and session integration                    | `modules/gaming/jovian.nix`                              |
+| The coding agents' account and its tools                 | `modules/agent/system.nix`, `modules/home/dev/agent.nix` |
 | `dayo`'s router and backup server                        | `modules/services/router.nix`, `backup-server.nix`       |
 | `dayo`'s line facts and backup quotas                    | `hosts/dayo/system.nix`                                  |
 | State that survives reboots on `dayo`'s tmpfs root       | `modules/storage/ephemeral-root.nix`                     |
