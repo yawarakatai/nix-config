@@ -103,6 +103,15 @@ re-encrypting alone protects only future values.
   pins them in `~/.ssh/known_hosts_managed` with a per-host `HostKeyAlias`, so
   `ssh -o HostKeyAlias=<host> <address>` verifies a host whose DHCP address
   changed. GitHub's key comes from `https://api.github.com/meta`.
+- `ssh <host>` connects to `dayo` at its fixed `192.168.1.1` and to the
+  desktops at `<host>.local`, resolved by mDNS: resolved answers for its own
+  name, and `modules/services/mdns.nix` opens UDP 5353 on every desktop. A
+  forged mDNS answer can only redirect the connection, which the pinned host key
+  then refuses. The cost is that a laptop also answers its name on other
+  networks, which was accepted because SSH between these hosts is rarely needed
+  away from home (it would also need a YubiKey carried along). Rejected in December 2026: static DHCP leases with names on
+  `dayo`, which need each NIC's MAC address maintained and a router change;
+  Tailscale MagicDNS, which needs an outside account for a LAN-only need.
 - To rotate user keys: create new keys on both YubiKeys with the options above,
   store the handles in `secrets/yubikey-5-sk.age` and `secrets/yubikey-5c-sk.age`
   as in "Replace a value", update `secrets/keys.nix`, add the public keys to

@@ -18,6 +18,7 @@
     ../../services/networkmanager.nix
     ../../syncthing/system.nix
     ../../services/tailscale.nix
+    ../../services/mdns.nix
     ../../input/keyboard/kanata.nix
   ];
 }
