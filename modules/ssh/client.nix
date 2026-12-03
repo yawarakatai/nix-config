@@ -55,6 +55,9 @@ in
             user = "yawarakatai";
             # dayo is the router, so its LAN address is fixed; the others answer mDNS.
             hostname = if host == "dayo" then "192.168.1.1" else "${host}.local";
+            # mDNS also answers with an IPv6 link-local address, which resolved hands to
+            # getaddrinfo without its interface scope, so connect() fails; the LAN has no other IPv6.
+            addressFamily = "inet";
           }
         ) installedHosts
         // {

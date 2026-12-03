@@ -107,7 +107,10 @@ re-encrypting alone protects only future values.
   desktops at `<host>.local`, resolved by mDNS: resolved answers for its own
   name, and `modules/services/mdns.nix` opens UDP 5353 on every desktop. A
   forged mDNS answer can only redirect the connection, which the pinned host key
-  then refuses. The cost is that a laptop also answers its name on other
+  then refuses. The client resolves these names over IPv4 only
+  (`AddressFamily inet`): resolved may answer only with the IPv6 link-local
+  address, and glibc returns it without its interface scope, so `connect()`
+  fails with `Invalid argument` (seen with `kamo` in December 2026). The cost is that a laptop also answers its name on other
   networks, which was accepted because SSH between these hosts is rarely needed
   away from home (it would also need a YubiKey carried along). Rejected in December 2026: static DHCP leases with names on
   `dayo`, which need each NIC's MAC address maintained and a router change;
