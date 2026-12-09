@@ -36,7 +36,6 @@ in
       useNetworkd = true;
       useDHCP = false;
 
-      nftables.enable = true;
       firewall = {
         filterForward = true;
         # The network edge must drop spoofed sources; nixpkgs defaults to loose.
@@ -63,15 +62,35 @@ in
         externalInterface = tunnel;
       };
 
-      nftables.tables.mss-clamp = {
-        family = "inet";
-        # The tunnel MTU is below 1500, and path MTU discovery is often broken upstream.
-        content = ''
-          chain forward {
-            type filter hook forward priority mangle; policy accept;
-            oifname "${tunnel}" tcp flags syn / syn,rst tcp option maxseg size set rt mtu
-          }
-        '';
+      nftables = {
+        enable = true;
+        tables = {
+          # nixpkgs' allowPing covers only IPv4 and its input chain accepts every
+          # ICMPv6 echo, so the drop runs in an earlier chain. Other ICMPv6 types
+          # stay: NDP and Packet Too Big keep the uplink and the tunnel working.
+          # The LAN can still ping the router.
+          wan-stealth = {
+            family = "inet";
+            content = ''
+              chain input {
+                type filter hook input priority filter - 1; policy accept;
+                iifname "${cfg.wan}" icmpv6 type echo-request drop
+                iifname "${tunnel}" icmp type echo-request drop
+              }
+            '';
+          };
+
+          mss-clamp = {
+            family = "inet";
+            # The tunnel MTU is below 1500, and path MTU discovery is often broken upstream.
+            content = ''
+              chain forward {
+                type filter hook forward priority mangle; policy accept;
+                oifname "${tunnel}" tcp flags syn / syn,rst tcp option maxseg size set rt mtu
+              }
+            '';
+          };
+        };
       };
 
       # DNS over TLS checks certificates against the clock, so syncing the clock
@@ -167,7 +186,13 @@ in
           };
           # The RA's other-configuration flag still starts DHCPv6 for information.
           dhcpV6Config.UseDNS = false;
-          ipv6AcceptRAConfig.UseDNS = false;
+          ipv6AcceptRAConfig = {
+            UseDNS = false;
+            # The default EUI-64 identifier embeds the MAC, which the host config publishes,
+            # so the WAN address would be found by scanning prefixes alone. RFC 7217 keys it
+            # with the persisted machine ID instead.
+            Token = "prefixstable";
+          };
           linkConfig = {
             RequiredForOnline = "routable";
             # Only wan-up raises the link.

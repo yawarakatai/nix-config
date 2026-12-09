@@ -105,7 +105,8 @@
                 };
                 services.openssh.enable = true;
                 environment.systemPackages = [ pkgs.curl ];
-                systemd.network.networks."10-wan".ipv6AcceptRAConfig.Token = "::2";
+                # The simulated AFTR's tunnel needs a known remote address.
+                systemd.network.networks."10-wan".ipv6AcceptRAConfig.Token = lib.mkForce "::2";
               };
 
             client = {
@@ -151,9 +152,13 @@
                 client.succeed("nc -z -w 3 192.168.1.1 22")
                 client.succeed("dig +time=2 +tries=1 @192.168.1.1 router")
 
-            with subtest("WAN sees no open router ports"):
-                isp.succeed("ping -c1 -W2 2001:db8::2")
-                isp.succeed("ping -c1 -W2 192.0.0.2")
+            with subtest("WAN sees no open router ports and no ping replies"):
+                # The router reaches the ISP, so unanswered pings below are the filter's doing.
+                router.succeed("ping -c1 -W2 2001:db8::1")
+                router.succeed("ping -c1 -W2 192.0.0.1")
+                isp.fail("ping -c1 -W2 2001:db8::2")
+                isp.fail("ping -c1 -W2 192.0.0.2")
+                client.succeed("ping -c1 -W2 192.168.1.1")
                 for target in ["2001:db8::2", "192.0.0.2", "192.168.1.1"]:
                     family = "-6 " if ":" in target else ""
                     scan = isp.succeed(f"nmap {family}-Pn -T5 --min-rate 5000 --max-retries 1 -p- -oG - {target}")
@@ -168,11 +173,11 @@
             with subtest("Without the firewall the WAN goes down and the LAN stays up"):
                 router.succeed("systemctl stop nftables.service")
                 router.fail("systemctl is-active wan-up.service")
-                isp.fail("ping -c1 -W2 2001:db8::2")
+                router.fail("ping -c1 -W2 2001:db8::1")
                 client.succeed("nc -z -w 3 192.168.1.1 22")
                 router.succeed("systemctl start nftables.service")
                 router.wait_for_unit("wan-up.service")
-                isp.wait_until_succeeds("ping -c1 -W2 2001:db8::2", timeout=60)
+                router.wait_until_succeeds("ping -c1 -W2 2001:db8::1", timeout=60)
                 client.wait_until_succeeds("curl -sf --max-time 3 http://203.0.113.1:8000/", timeout=60)
           '';
         };

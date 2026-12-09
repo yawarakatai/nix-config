@@ -379,6 +379,12 @@ in
           };
         };
 
+        # EUI-64 derived the WAN address from the MAC published in the host config.
+        "test derives its WAN address from a secret, not the MAC" = {
+          expr = config.systemd.network.networks."10-wan".ipv6AcceptRAConfig.Token;
+          expected = "prefixstable";
+        };
+
         # The onboard Wi-Fi lacks Japanese radio certification.
         "test never loads the onboard Wi-Fi driver" = {
           expr = lib.subtractLists config.boot.blacklistedKernelModules rtw89;

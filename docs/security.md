@@ -154,6 +154,22 @@ Noctalia starts, so copied passwords do not persist across sessions.
   failing a strict reverse path check are dropped, and resolved sends no LLMNR
   or mDNS queries. The firewall fails closed: the WAN link is up only while
   nftables is active, which the VM test also checks.
+- **WAN address:** the interface identifier comes from RFC 7217
+  (`Token=prefixstable`), keyed by the persisted machine ID, which is not in
+  the repository. Until December 2026 it was EUI-64, built from the WAN MAC
+  that `hosts/dayo/system.nix` publishes to name the NICs, so anyone scanning
+  the ISP's prefixes could find `dayo` with one probe per /64. The MAC stays in
+  the configuration: it is visible only on the link to the ISP, and with
+  `prefixstable` it is a hash input, not the secret. Changing the machine ID,
+  for example by reinstalling, changes the address. The link-local address
+  remains EUI-64, which only that link can see.
+- **Ping:** `dayo` answers no echo request from the WAN or the tunnel, so
+  probes get no reply at all; the LAN can still ping it. nixpkgs'
+  `allowPing = false` was not enough: it covers only IPv4, and its input chain
+  accepts every ICMPv6 echo, so a separate chain drops echo requests first.
+  Other ICMPv6 types still pass, because NDP and Packet Too Big keep the uplink
+  and the DS-Lite tunnel working. The address is still known to the ISP and to
+  every server `dayo` contacts.
 - **SSH:** only keys declared in the configuration log in;
   `~/.ssh/authorized_keys` is ignored, so a foothold cannot plant a login key.
 - **Backups:** each client's borg repository is append-only, reached through
