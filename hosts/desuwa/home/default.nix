@@ -1,7 +1,10 @@
 { pkgs, ... }:
 
 {
-  home.packages = [ pkgs.orca-slicer ];
+  home.packages = [
+    pkgs.orca-slicer
+    pkgs.obs-studio
+  ];
 
   imports = [
     ../../../modules/profiles/home/desktop.nix
