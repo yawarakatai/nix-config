@@ -86,6 +86,20 @@
                 wantedBy = [ "multi-user.target" ];
                 serviceConfig.ExecStart = "${pkgs.python3}/bin/python3 -m http.server --bind :: 8000";
               };
+              # A public resolver; one name points into the LAN, as in a rebinding attack.
+              services.dnsmasq = {
+                enable = true;
+                resolveLocalQueries = false;
+                settings = {
+                  listen-address = "2001:db8::1";
+                  bind-dynamic = true;
+                  no-resolv = true;
+                  address = [
+                    "/public.example.com/203.0.113.1"
+                    "/rebind.example.com/192.168.1.50"
+                  ];
+                };
+              };
             };
 
             router =
@@ -107,6 +121,11 @@
                 environment.systemPackages = [ pkgs.curl ];
                 # The simulated AFTR's tunnel needs a known remote address.
                 systemd.network.networks."10-wan".ipv6AcceptRAConfig.Token = lib.mkForce "::2";
+                # The simulated ISP's resolver speaks plain DNS.
+                services.resolved.settings.Resolve = {
+                  DNS = lib.mkForce [ "2001:db8::1" ];
+                  DNSOverTLS = lib.mkForce false;
+                };
               };
 
             client = {
@@ -151,6 +170,15 @@
             with subtest("Router services answer on the LAN"):
                 client.succeed("nc -z -w 3 192.168.1.1 22")
                 client.succeed("dig +time=2 +tries=1 @192.168.1.1 router")
+
+            with subtest("The LAN resolver drops private addresses from public answers"):
+                client.wait_until_succeeds(
+                    "dig +short +time=2 +tries=1 @192.168.1.1 public.example.com A | grep -qx 203.0.113.1",
+                    timeout=60,
+                )
+                client.fail("dig +short +time=2 +tries=1 @192.168.1.1 rebind.example.com A | grep -q .")
+                # The router's own name keeps its LAN address.
+                client.succeed("dig +short +time=2 +tries=1 @192.168.1.1 router A | grep -qx 192.168.1.1")
 
             with subtest("WAN sees no open router ports and no ping replies"):
                 # The router reaches the ISP, so unanswered pings below are the filter's doing.

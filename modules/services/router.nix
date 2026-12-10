@@ -102,31 +102,71 @@ in
       ++ options.networking.timeServers.default;
     };
 
-    services.openssh = {
-      # SSH stays reachable from the LAN only, never from the WAN.
-      openFirewall = false;
-      # Only declared keys log in, so a foothold cannot persist through ~/.ssh.
-      authorizedKeysInHomedir = false;
-    };
+    services = {
+      openssh = {
+        # SSH stays reachable from the LAN only, never from the WAN.
+        openFirewall = false;
+        # Only declared keys log in, so a foothold cannot persist through ~/.ssh.
+        authorizedKeysInHomedir = false;
+      };
 
-    services.resolved.settings.Resolve = {
-      DNSStubListenerExtra = lanAddress;
-      # Multicast name lookups would also query the WAN link.
-      LLMNR = false;
-      MulticastDNS = false;
-      # The NGN's resolvers strip DNSSEC signatures, so validation fails on them.
-      # These validate and are reached over native IPv6, independent of the tunnel.
-      # resolved moves down the list only on failure: Cloudflare first, then Quad9.
-      # Both of these services block known malware domains.
-      # TLS, verified against the name after "#", keeps the path from reading or
-      # forging answers; DNSSEC alone can be downgraded on path.
-      DNS = [
-        "2606:4700:4700::1112#security.cloudflare-dns.com"
-        "2606:4700:4700::1002#security.cloudflare-dns.com"
-        "2620:fe::fe#dns.quad9.net"
-        "2620:fe::9#dns.quad9.net"
-      ];
-      DNSOverTLS = true;
+      resolved.settings.Resolve = {
+        # Multicast name lookups would also query the WAN link.
+        LLMNR = false;
+        MulticastDNS = false;
+        # The NGN's resolvers strip DNSSEC signatures, so validation fails on them.
+        # These validate and are reached over native IPv6, independent of the tunnel.
+        # resolved moves down the list only on failure: Cloudflare first, then Quad9.
+        # Both of these services block known malware domains.
+        # TLS, verified against the name after "#", keeps the path from reading or
+        # forging answers; DNSSEC alone can be downgraded on path.
+        DNS = [
+          "2606:4700:4700::1112#security.cloudflare-dns.com"
+          "2606:4700:4700::1002#security.cloudflare-dns.com"
+          "2620:fe::fe#dns.quad9.net"
+          "2620:fe::9#dns.quad9.net"
+        ];
+        DNSOverTLS = true;
+      };
+
+      # The LAN asks unbound, which forwards to resolved above and drops private
+      # addresses from the answers, so a public name cannot be rebound to a LAN
+      # device. resolved and its upstreams validate; unbound only filters and caches.
+      unbound = {
+        enable = true;
+        resolveLocalQueries = false;
+        enableRootTrustAnchor = false;
+        settings = {
+          server = {
+            interface = [ lanAddress ];
+            access-control = [ "192.168.1.0/24 allow" ];
+            module-config = "iterator";
+            do-not-query-localhost = false;
+            # 100.64.0.0/10 is left out: public names may point at Tailscale addresses on purpose.
+            private-address = [
+              "0.0.0.0/8"
+              "10.0.0.0/8"
+              "127.0.0.0/8"
+              "169.254.0.0/16"
+              "172.16.0.0/12"
+              "192.0.0.0/24"
+              "192.168.0.0/16"
+              "::1/128"
+              "::ffff:0:0/96"
+              "fc00::/7"
+              "fe80::/10"
+            ];
+            # The router's own name, which resolved answers with its LAN address.
+            private-domain = [ "${config.networking.hostName}." ];
+          };
+          forward-zone = [
+            {
+              name = ".";
+              forward-addr = [ "127.0.0.53" ];
+            }
+          ];
+        };
+      };
     };
 
     # nixpkgs only orders the firewall before networking, so a firewall that

@@ -20,7 +20,10 @@ covered in [docs/security.md](../../docs/security.md#dayo).
   It ignores the NGN's resolvers, which strip DNSSEC signatures and make
   validation fail; only they resolve the AFTR's name, whose address is pinned
   instead. If no upstream answers over TLS, nothing resolves: SSH to
-  `192.168.1.1` still works, so roll back from there.
+  `192.168.1.1` still works, so roll back from there. LAN clients ask unbound
+  at `192.168.1.1`, which forwards to resolved and drops private addresses from
+  the answers (see [docs/security.md](../../docs/security.md#dayo)); on `dayo`,
+  `dig @127.0.0.53` asks resolved directly, without that filter.
 - **Time:** TLS certificate checks need a correct clock, so time sync starts
   from NICT's IPv6 addresses and needs no DNS. The RTC has no backup battery:
   after a power loss the clock reads 2080, and DNS fails until time sync
