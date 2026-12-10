@@ -430,12 +430,14 @@ in
           in
           {
             expr = {
-              inherit (unbound) interface;
+              inherit (unbound) interface ip-freebind infra-keep-probing;
               dropsLanAddresses = lib.elem "192.168.0.0/16" unbound.private-address;
               resolvedOnLan = config.services.resolved.settings.Resolve ? DNSStubListenerExtra;
             };
             expected = {
               interface = [ "192.168.1.1" ];
+              ip-freebind = true;
+              infra-keep-probing = true;
               dropsLanAddresses = true;
               resolvedOnLan = false;
             };

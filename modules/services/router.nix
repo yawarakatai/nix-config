@@ -142,6 +142,12 @@ in
             access-control = [ "192.168.1.0/24 allow" ];
             module-config = "iterator";
             do-not-query-localhost = false;
+            # The LAN address can appear after unbound starts.
+            ip-freebind = true;
+            # resolved stops answering while the WAN is down. unbound would then
+            # avoid it for up to 15 minutes after the WAN is back.
+            infra-keep-probing = true;
+            infra-host-ttl = 60;
             # 100.64.0.0/10 is left out: public names may point at Tailscale addresses on purpose.
             private-address = [
               "0.0.0.0/8"

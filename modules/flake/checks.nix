@@ -96,6 +96,8 @@
                   no-resolv = true;
                   address = [
                     "/public.example.com/203.0.113.1"
+                    "/outage.example.com/203.0.113.1"
+                    "/recovered.example.com/203.0.113.1"
                     "/rebind.example.com/192.168.1.50"
                   ];
                 };
@@ -203,10 +205,18 @@
                 router.fail("systemctl is-active wan-up.service")
                 router.fail("ping -c1 -W2 2001:db8::1")
                 client.succeed("nc -z -w 3 192.168.1.1 22")
+                # Queries during the outage make unbound back off from resolved.
+                for _ in range(10):
+                    client.execute("dig +time=2 +tries=1 @192.168.1.1 outage.example.com A")
                 router.succeed("systemctl start nftables.service")
                 router.wait_for_unit("wan-up.service")
                 router.wait_until_succeeds("ping -c1 -W2 2001:db8::1", timeout=60)
                 client.wait_until_succeeds("curl -sf --max-time 3 http://203.0.113.1:8000/", timeout=60)
+                # The LAN resolver answers again soon after the WAN is back.
+                client.wait_until_succeeds(
+                    "dig +short +time=2 +tries=1 @192.168.1.1 recovered.example.com A | grep -qx 203.0.113.1",
+                    timeout=60,
+                )
           '';
         };
 
