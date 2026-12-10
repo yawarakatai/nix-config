@@ -434,6 +434,27 @@ in
             identities = [ true ];
           };
         };
+
+        # The backup repositories' user must stay allowed, or backups stop.
+        "test lets only the admin and the backup repositories log in, and only wheel run sudo" = {
+          expr = {
+            inherit (config.services.openssh.settings) AllowUsers;
+            inherit (config.security.sudo) execWheelOnly;
+          };
+          expected = {
+            AllowUsers = [
+              "yawarakatai"
+              "borg"
+            ];
+            execWheelOnly = true;
+          };
+        };
+
+        # The LAN reaches the internet only through the DS-Lite tunnel; dayo forwards no IPv6.
+        "test forwards nothing from the LAN to the WAN link" = {
+          expr = lib.hasInfix ''oifname "${config.my.router.wan}"'' fw.extraForwardRules;
+          expected = false;
+        };
       };
 
     # Trusted users can take over root through the store.
