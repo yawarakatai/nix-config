@@ -14,12 +14,13 @@
     ];
 
     # The watchdog below only sees a hang that stops systemd. A panic reboots
-    # after 10 seconds instead of waiting for it, and an oops or a CPU stuck in
-    # the kernel becomes a panic, so a half-broken kernel does not keep routing.
+    # after 10 seconds instead of waiting for it, and an oops becomes a panic,
+    # so a half-broken kernel does not keep routing. A soft lockup is only
+    # logged: under a heavy build it can be a false alarm, and a reboot takes
+    # the household offline.
     kernel.sysctl = {
       "kernel.panic" = 10;
       "kernel.panic_on_oops" = 1;
-      "kernel.softlockup_panic" = 1;
     };
 
     # The onboard RTL8852BE Wi-Fi lacks Japanese radio certification; keep it from transmitting
