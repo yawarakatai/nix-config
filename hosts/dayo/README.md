@@ -84,7 +84,8 @@ lost at every reboot. `/nix` on the BC711 holds the store and `/nix/persist`,
 which keeps only the state listed in `modules/storage/ephemeral-root.nix`, such
 as the SSH host key that agenix decrypts with. A file edited by hand lasts until
 the next reboot; declare the change instead. Logins use bash, which needs no
-files in the home directory.
+files in the home directory, and `dayo` has no Home Manager (no
+`hosts/dayo/home/`), so nothing is set up there at boot either.
 
 ## Updates and deployment
 
