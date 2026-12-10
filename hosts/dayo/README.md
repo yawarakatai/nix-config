@@ -88,10 +88,13 @@ files in the home directory.
 
 ## Updates and deployment
 
-There are no unattended upgrades. Periodically run `nix flake update`, review
-`git diff flake.lock`, run `nix flake check --all-systems` (which includes the
-router VM test), deploy, and roll back to the previous generation if routing
-breaks. Keep the previous router available as a fallback.
+There are no unattended upgrades. Every Monday a workflow opens a
+`flake.lock: Update` pull request, and CI runs `nix flake check` (which
+includes the router VM test) and builds `dayo` on it. Review the lock changes,
+merge, deploy, and roll back to the previous generation if routing breaks. To
+update by hand, run `nix flake update`, review `git diff flake.lock`, and run
+`nix flake check --all-systems`. Keep the previous router available as a
+fallback.
 
 Build on `dayo` itself, because only `root` is a trusted Nix user, but deploy
 from another host, since a checkout on `dayo` is lost at reboot:

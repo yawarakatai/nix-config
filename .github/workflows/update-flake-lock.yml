@@ -1,0 +1,43 @@
+name: update-flake-lock
+
+on:
+  schedule:
+    # Mondays at 12:17 JST.
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  # To dispatch check.yml on the update branch.
+  actions: write
+
+concurrency:
+  group: update-flake-lock
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+      - name: Update flake.lock and open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: update-flake-lock
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          nix flake update --commit-lock-file
+          if git diff --quiet "origin/$GITHUB_REF_NAME" -- flake.lock; then
+            echo "flake.lock is already current"
+            exit 0
+          fi
+          git push --force origin "$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            git log -1 --format=%b > "$RUNNER_TEMP/body.md"
+            gh pr create --head "$BRANCH" --base "$GITHUB_REF_NAME" \
+              --title "flake.lock: Update" --body-file "$RUNNER_TEMP/body.md"
+          fi
+          gh workflow run check.yml --ref "$BRANCH"
