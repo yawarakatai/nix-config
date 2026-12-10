@@ -2,7 +2,7 @@
 
 {
   imports = [
-    ./secret.nix
+    ./base.nix
     ../../desktop/boot.nix
     ../../github/system.nix
     ../../security/yubikey.nix

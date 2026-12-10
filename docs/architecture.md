@@ -39,9 +39,12 @@ secrets/                   # encrypted sources, master identities, keys.nix, rek
 ## Profiles
 
 Each host picks one system profile in `modules/flake/nixos.nix` and adds its own
-imports in `hosts/<host>/default.nix`. System profiles build on each other:
-`minimal` (`dayo`), `base`, `secret`, `desktop`, `desktop-niri` (`desuwa`,
-`kamo`), and `laptop` (`nanodesu`).
+imports in `hosts/<host>/default.nix`. System profiles build on each other in
+one chain: `base` (`dayo`), `desktop`, `desktop-niri` (`desuwa`, `kamo`), and
+`laptop` (`nanodesu`). `base` is what every host gets, so a setting that only
+the desktops want belongs in `desktop` or a module it imports, not in `core/`.
+Until December 2026 `dayo` combined `minimal` with `secret`, which already
+included everything in `minimal` but `locale.nix`.
 
 Home Manager profiles: `default.nix` holds shared basics, `desktop.nix` adds
 desktop, development, and SSH features, and `portable.nix` lists the tools of
