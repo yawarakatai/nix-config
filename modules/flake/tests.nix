@@ -397,6 +397,28 @@ in
           expected = [ ];
         };
 
+        # The serial console is the way in when the network is down, and the
+        # watchdog misses a kernel that breaks without stopping systemd.
+        "test keeps boot messages and lockup detection, and reboots on kernel failure" = {
+          expr = {
+            desktopParams = lib.intersectLists [
+              "quiet"
+              "nowatchdog"
+            ] config.boot.kernelParams;
+            panic = lib.getAttrs [
+              "kernel.panic"
+              "kernel.panic_on_oops"
+            ] config.boot.kernel.sysctl;
+          };
+          expected = {
+            desktopParams = [ ];
+            panic = {
+              "kernel.panic" = 10;
+              "kernel.panic_on_oops" = 1;
+            };
+          };
+        };
+
         "test backup clients only append to their own quota-limited repository" = {
           expr = {
             hasRepos = repos != { };

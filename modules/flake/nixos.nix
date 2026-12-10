@@ -47,10 +47,7 @@ in
     nixosConfigurations = {
       desuwa = mkHost "desuwa" ../profiles/system/desktop-niri.nix { };
 
-      dayo = mkHost "dayo" ../profiles/system/minimal.nix {
-        system = "aarch64-linux";
-        extraModules = [ ../profiles/system/secret.nix ];
-      };
+      dayo = mkHost "dayo" ../profiles/system/base.nix { system = "aarch64-linux"; };
 
       nanodesu = mkHost "nanodesu" ../profiles/system/laptop.nix { };
 

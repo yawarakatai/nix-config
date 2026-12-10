@@ -36,8 +36,12 @@ covered in [docs/security.md](../../docs/security.md#dayo).
 
 A hardware watchdog resets a hung system within 30 to 44 seconds (the SoC
 rounds systemd's 30-second timeout up to 44), and the kernel is LTS. The
-journal in `/var/log` survives reboots, so `journalctl -b -1` shows the boot
-before.
+watchdog only sees a hang that stops systemd, so the kernel also reboots 10
+seconds after a panic, and an oops counts as a panic. A soft lockup is only
+logged, because one under a heavy build can be a false alarm. Unlike the
+desktops, `dayo` keeps the lockup detectors and prints boot messages on its
+consoles. The journal in `/var/log` survives reboots, so `journalctl -b -1`
+shows the boot before, unless the kernel panicked before it was written.
 
 ### Consoles
 
