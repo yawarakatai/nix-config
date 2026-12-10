@@ -16,7 +16,7 @@ hosts/<host>/
   storage/disko.nix        # install disk layout (stable /dev/disk/by-id paths)
   storage/default.nix      # optional runtime storage settings
   generated/               # written by install-host: hardware configuration, SSH host public key
-  home/default.nix         # Home Manager host-only additions
+  home/default.nix         # Home Manager host-only additions; a host without it gets no Home Manager
   README.md                # optional operational notes
 modules/
   flake/                   # flake-parts entry modules: hosts, portable shell, checks, nix-unit tests, dev shell, packages (install-host, diff-config)
