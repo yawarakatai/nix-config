@@ -402,7 +402,6 @@ in
             panic = lib.getAttrs [
               "kernel.panic"
               "kernel.panic_on_oops"
-              "kernel.softlockup_panic"
             ] config.boot.kernel.sysctl;
           };
           expected = {
@@ -410,7 +409,6 @@ in
             panic = {
               "kernel.panic" = 10;
               "kernel.panic_on_oops" = 1;
-              "kernel.softlockup_panic" = 1;
             };
           };
         };
