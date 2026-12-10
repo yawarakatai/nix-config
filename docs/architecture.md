@@ -8,6 +8,7 @@ aggregate features.
 
 ```text
 flake.nix
+.github/workflows/         # CI: flake check and a dayo build; the weekly flake.lock update
 hosts/<host>/
   default.nix              # import glue only
   hardware.nix             # hardware modules and device quirks
@@ -160,6 +161,7 @@ the portable shell (see [portable.md](portable.md)).
 | Keep a host's Syncthing device ID across reinstalls      | `modules/syncthing/identity.nix` (see security.md)       |
 | Evaluated host and `flake.lock` invariants (nix-unit)    | `modules/flake/tests.nix`                                |
 | Checks that build or boot something, such as VM tests    | `modules/flake/checks.nix`                               |
+| CI jobs and the weekly `flake.lock` update pull request  | `.github/workflows/`                                     |
 
 The checkout lives at `~/.config/nix-config`, where `nh` expects it. zsh
 names it `~nix` (`cd ~nix`, or just `~nix` with `auto_cd`) instead of a
