@@ -103,6 +103,9 @@
                 my.router = self.nixosConfigurations.dayo.config.my.router // {
                   aftr = "2001:db8::1";
                 };
+                # Started by the test only, to stand in for a service on a port opened by hand.
+                systemd.services.probe.serviceConfig.ExecStart =
+                  "${pkgs.python3}/bin/python3 -m http.server --bind :: 8001";
                 services.openssh.enable = true;
                 environment.systemPackages = [ pkgs.curl ];
                 # The simulated AFTR's tunnel needs a known remote address.
@@ -169,6 +172,17 @@
                 # The LAN listener is up and routable, so a failure below can only be the router's filter.
                 router.succeed(f"curl -sf --max-time 3 http://{client_ip}:8000/")
                 isp.fail(f"curl -sf --max-time 3 http://{client_ip}:8000/")
+
+            with subtest("A port opened by hand stays closed to the WAN"):
+                # nixos-fw admits temp-ports on every interface; the LAN reaching it shows the port is open.
+                router.succeed("nixos-firewall-tool open tcp 8001")
+                router.systemctl("start probe.service")
+                router.wait_until_succeeds("curl -sf --max-time 3 http://127.0.0.1:8001/")
+                client.succeed("curl -sf --max-time 3 http://192.168.1.1:8001/")
+                isp.fail("curl -sf --max-time 3 http://[2001:db8::2]:8001/")
+                isp.fail("curl -sf --max-time 3 http://192.0.0.2:8001/")
+                router.systemctl("stop probe.service")
+                router.succeed("nixos-firewall-tool reset")
 
             with subtest("Without the firewall the WAN goes down and the LAN stays up"):
                 router.succeed("systemctl stop nftables.service")

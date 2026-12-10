@@ -65,17 +65,23 @@ in
       nftables = {
         enable = true;
         tables = {
-          # nixpkgs' allowPing covers only IPv4 and its input chain accepts every
-          # ICMPv6 echo, so the drop runs in an earlier chain. Other ICMPv6 types
-          # stay: NDP and Packet Too Big keep the uplink and the tunnel working.
-          # The LAN can still ping the router.
-          wan-stealth = {
+          # Runs before nixos-fw, where a drop is final and an accept only ends
+          # this chain. nixpkgs' allowPing covers only IPv4 and its input chain
+          # accepts every ICMPv6 echo, so echo requests are dropped here. Other
+          # ICMPv6 types stay: NDP and Packet Too Big keep the uplink and the
+          # tunnel working. The LAN can still ping the router.
+          # nixos-fw also admits its temp-ports set (nixos-firewall-tool open) on
+          # every interface, so new TCP and UDP connections are dropped here too.
+          wan-guard = {
             family = "inet";
             content = ''
               chain input {
                 type filter hook input priority filter - 1; policy accept;
                 iifname "${cfg.wan}" icmpv6 type echo-request drop
                 iifname "${tunnel}" icmp type echo-request drop
+                # DHCPv6 replies come from the server's link-local address, so conntrack sees them as new.
+                iifname "${cfg.wan}" ip6 daddr fe80::/64 udp dport 546 accept
+                iifname { "${cfg.wan}", "${tunnel}" } ct state new meta l4proto { tcp, udp } drop
               }
             '';
           };
