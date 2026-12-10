@@ -130,10 +130,11 @@
                 ];
                 # The simulated AFTR's tunnel needs a known remote address.
                 systemd.network.networks."10-wan".ipv6AcceptRAConfig.Token = lib.mkForce "::2";
-                # The simulated ISP's resolver speaks plain DNS.
+                # The simulated ISP's resolver speaks plain DNS and signs nothing.
                 services.resolved.settings.Resolve = {
                   DNS = lib.mkForce [ "2001:db8::1" ];
                   DNSOverTLS = lib.mkForce false;
+                  DNSSEC = lib.mkForce false;
                 };
               };
 
@@ -197,8 +198,13 @@
                     "dig +short +time=2 +tries=1 @192.168.1.1 public.example.com A | grep -qx 203.0.113.1",
                     timeout=60,
                 )
+                # resolved passes the LAN address on; unbound is what drops it.
+                router.succeed("resolvectl query rebind.example.com | grep -q 192.168.1.50")
+                client.succeed(
+                    "dig +time=2 +tries=1 @192.168.1.1 rebind.example.com A | grep -q 'status: NOERROR'"
+                )
                 client.fail("dig +short +time=2 +tries=1 @192.168.1.1 rebind.example.com A | grep -q .")
-                # The router's own name keeps its LAN address.
+                # The router's own name answers with its LAN address.
                 client.succeed("dig +short +time=2 +tries=1 @192.168.1.1 router A | grep -qx 192.168.1.1")
 
             with subtest("WAN sees no open router ports and no ping replies"):

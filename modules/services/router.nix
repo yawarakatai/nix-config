@@ -166,8 +166,9 @@ in
               "fc00::/7"
               "fe80::/10"
             ];
-            # The router's own name, which resolved answers with its LAN address.
-            private-domain = [ "${config.networking.hostName}." ];
+            # resolved would answer the router's own name with 127.0.0.2, from /etc/hosts.
+            local-zone = [ ''"${config.networking.hostName}." static'' ];
+            local-data = [ ''"${config.networking.hostName}. A ${lanAddress}"'' ];
           };
           forward-zone = [
             {

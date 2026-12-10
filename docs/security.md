@@ -204,7 +204,7 @@ Noctalia starts, so copied passwords do not persist across sessions.
   address and then talk to LAN devices from the browser. LAN clients therefore
   ask unbound, which forwards to resolved and removes private addresses
   (RFC 1918, loopback, link-local, ULA, and the DS-Lite range) from answers;
-  only `dayo`'s own name may answer with one. `100.64.0.0/10` passes, because
+  `dayo`'s own name answers with its LAN address. `100.64.0.0/10` passes, because
   public names may point at Tailscale addresses on purpose. unbound listens on
   the LAN address only and answers only `192.168.1.0/24`. The `dayo-router` VM
   test resolves a public name that points into the LAN.
