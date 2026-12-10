@@ -40,10 +40,8 @@ in
         filterForward = true;
         # The network edge must drop spoofed sources; nixpkgs defaults to loose.
         checkReversePath = "strict";
-        # IPv4 forwarding to the tunnel comes from networking.nat.
-        extraForwardRules = ''
-          iifname "${cfg.lan}" oifname "${cfg.wan}" accept
-        '';
+        # The only forward rule, LAN to the tunnel, comes from networking.nat.
+        # IPv6 forwarding is off, so a LAN-to-WAN rule would never match.
         interfaces.${cfg.lan} = {
           allowedTCPPorts = [
             22
@@ -65,17 +63,23 @@ in
       nftables = {
         enable = true;
         tables = {
-          # nixpkgs' allowPing covers only IPv4 and its input chain accepts every
-          # ICMPv6 echo, so the drop runs in an earlier chain. Other ICMPv6 types
-          # stay: NDP and Packet Too Big keep the uplink and the tunnel working.
-          # The LAN can still ping the router.
-          wan-stealth = {
+          # Runs before nixos-fw, where a drop is final and an accept only ends
+          # this chain. nixpkgs' allowPing covers only IPv4 and its input chain
+          # accepts every ICMPv6 echo, so echo requests are dropped here. Other
+          # ICMPv6 types stay: NDP and Packet Too Big keep the uplink and the
+          # tunnel working. The LAN can still ping the router.
+          # nixos-fw also admits its temp-ports set (nixos-firewall-tool open) on
+          # every interface, so new TCP and UDP connections are dropped here too.
+          wan-guard = {
             family = "inet";
             content = ''
               chain input {
                 type filter hook input priority filter - 1; policy accept;
                 iifname "${cfg.wan}" icmpv6 type echo-request drop
                 iifname "${tunnel}" icmp type echo-request drop
+                # DHCPv6 replies come from the server's link-local address, so conntrack sees them as new.
+                iifname "${cfg.wan}" ip6 daddr fe80::/64 udp dport 546 accept
+                iifname { "${cfg.wan}", "${tunnel}" } ct state new meta l4proto { tcp, udp } drop
               }
             '';
           };
@@ -260,6 +264,9 @@ in
           networkConfig = {
             DHCPServer = true;
             ConfigureWithoutCarrier = true;
+            # networkd accepts RAs on any link without IPv6 forwarding, as here, so a LAN
+            # device announcing itself as a router would carry the router's own IPv6.
+            IPv6AcceptRA = false;
           };
           dhcpServerConfig = {
             PoolOffset = 100;

@@ -148,9 +148,13 @@ Noctalia starts, so copied passwords do not persist across sessions.
 
 - **Exposure:** no port opens globally. Inbound IPv4 cannot reach the home
   behind the DS-Lite AFTR, the LAN has no IPv6 and `dayo` forwards none, and
-  the firewall admits SSH, DNS, and DHCP on the LAN interface only. The
-  `dayo-router-firewall` check enforces this, and the `dayo-router` VM test
-  scans every router address from a simulated WAN and probes the LAN. Packets
+  the firewall admits SSH, DNS, and DHCP on the LAN interface only. A nix-unit
+  test enforces this, and the `dayo-router` VM test scans every router address
+  from a simulated WAN and probes the LAN. nixos-fw also admits ports opened at
+  runtime with `nixos-firewall-tool` on every interface, so the `wan-guard`
+  table drops every new TCP or UDP connection from the WAN and the tunnel
+  before nixos-fw sees it, except DHCPv6 replies; the VM test opens a port to
+  check that the LAN reaches it and the WAN does not. Packets
   failing a strict reverse path check are dropped, and resolved sends no LLMNR
   or mDNS queries. The firewall fails closed: the WAN link is up only while
   nftables is active, which the VM test also checks.
@@ -163,15 +167,25 @@ Noctalia starts, so copied passwords do not persist across sessions.
   `prefixstable` it is a hash input, not the secret. Changing the machine ID,
   for example by reinstalling, changes the address. The link-local address
   remains EUI-64, which only that link can see.
+- **LAN router advertisements:** `dayo` ignores them (`IPv6AcceptRA = false`
+  on the LAN). networkd accepts RAs on any link without IPv6 forwarding, and
+  `dayo` forwards no IPv6, so until December 2026 any LAN device could announce
+  itself as a high-preference router, whose route (metric 512) would win over
+  the WAN's (1024 at medium preference) and carry `dayo`'s own IPv6: DNS over
+  TLS, time sync, and possibly the DS-Lite tunnel. A nix-unit test pins the
+  setting, and the `dayo-router` VM test has the LAN client send such an RA.
 - **Ping:** `dayo` answers no echo request from the WAN or the tunnel, so
   probes get no reply at all; the LAN can still ping it. nixpkgs'
   `allowPing = false` was not enough: it covers only IPv4, and its input chain
-  accepts every ICMPv6 echo, so a separate chain drops echo requests first.
+  accepts every ICMPv6 echo, so `wan-guard` drops echo requests first.
   Other ICMPv6 types still pass, because NDP and Packet Too Big keep the uplink
   and the DS-Lite tunnel working. The address is still known to the ISP and to
   every server `dayo` contacts.
 - **SSH:** only keys declared in the configuration log in;
   `~/.ssh/authorized_keys` is ignored, so a foothold cannot plant a login key.
+  `AllowUsers` admits only the admin and `borg`, the backup repositories'
+  user, so a key declared for any other account is refused, and only `wheel`
+  may run sudo (`execWheelOnly`).
 - **Backups:** each client's borg repository is append-only, reached through
   the existing SSH server, and authenticated by the client's host key. Clients
   encrypt with `repokey-blake2`, so `dayo` never holds a passphrase. Each

@@ -385,10 +385,38 @@ in
           expected = "prefixstable";
         };
 
+        # A LAN device's RA would otherwise route the router's own IPv6 through that device.
+        "test ignores router advertisements on the LAN" = {
+          expr = config.systemd.network.networks."30-lan".networkConfig.IPv6AcceptRA;
+          expected = false;
+        };
+
         # The onboard Wi-Fi lacks Japanese radio certification.
         "test never loads the onboard Wi-Fi driver" = {
           expr = lib.subtractLists config.boot.blacklistedKernelModules rtw89;
           expected = [ ];
+        };
+
+        # The serial console is the way in when the network is down, and the
+        # watchdog misses a kernel that breaks without stopping systemd.
+        "test keeps boot messages and lockup detection, and reboots on kernel failure" = {
+          expr = {
+            desktopParams = lib.intersectLists [
+              "quiet"
+              "nowatchdog"
+            ] config.boot.kernelParams;
+            panic = lib.getAttrs [
+              "kernel.panic"
+              "kernel.panic_on_oops"
+            ] config.boot.kernel.sysctl;
+          };
+          expected = {
+            desktopParams = [ ];
+            panic = {
+              "kernel.panic" = 10;
+              "kernel.panic_on_oops" = 1;
+            };
+          };
         };
 
         "test backup clients only append to their own quota-limited repository" = {
@@ -453,6 +481,27 @@ in
             root = "tmpfs";
             identities = [ true ];
           };
+        };
+
+        # The backup repositories' user must stay allowed, or backups stop.
+        "test lets only the admin and the backup repositories log in, and only wheel run sudo" = {
+          expr = {
+            inherit (config.services.openssh.settings) AllowUsers;
+            inherit (config.security.sudo) execWheelOnly;
+          };
+          expected = {
+            AllowUsers = [
+              "yawarakatai"
+              "borg"
+            ];
+            execWheelOnly = true;
+          };
+        };
+
+        # The LAN reaches the internet only through the DS-Lite tunnel; dayo forwards no IPv6.
+        "test forwards nothing from the LAN to the WAN link" = {
+          expr = lib.hasInfix ''oifname "${config.my.router.wan}"'' fw.extraForwardRules;
+          expected = false;
         };
       };
 

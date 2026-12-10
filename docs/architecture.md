@@ -8,6 +8,7 @@ aggregate features.
 
 ```text
 flake.nix
+.github/workflows/         # CI: flake check and a dayo build; the weekly flake.lock update
 hosts/<host>/
   default.nix              # import glue only
   hardware.nix             # hardware modules and device quirks
@@ -15,13 +16,13 @@ hosts/<host>/
   storage/disko.nix        # install disk layout (stable /dev/disk/by-id paths)
   storage/default.nix      # optional runtime storage settings
   generated/               # written by install-host: hardware configuration, SSH host public key
-  home/default.nix         # Home Manager host-only additions
+  home/default.nix         # Home Manager host-only additions; a host without it gets no Home Manager
   README.md                # optional operational notes
 modules/
   flake/                   # flake-parts entry modules: hosts, portable shell, checks, nix-unit tests, dev shell, packages (install-host, diff-config)
   profiles/                # aggregators only (system/, home/)
   core/                    # boot, Nix, users, locale, and networking for every host
-  desktop/                 # Wayland desktop: Niri, Noctalia, greetd
+  desktop/                 # Wayland desktop (Niri, Noctalia, greetd), desktop kernel and boot, login shell and groups
   gaming/                  # Steam, Jovian, and the headless Remote Play host
   hardware/ laptop/        # device support
   input/                   # keyboard and mouse support, the karukan input method (see its README)
@@ -39,9 +40,12 @@ secrets/                   # encrypted sources, master identities, keys.nix, rek
 ## Profiles
 
 Each host picks one system profile in `modules/flake/nixos.nix` and adds its own
-imports in `hosts/<host>/default.nix`. System profiles build on each other:
-`minimal` (`dayo`), `base`, `secret`, `desktop`, `desktop-niri` (`desuwa`,
-`kamo`), and `laptop` (`nanodesu`).
+imports in `hosts/<host>/default.nix`. System profiles build on each other in
+one chain: `base` (`dayo`), `desktop`, `desktop-niri` (`desuwa`, `kamo`), and
+`laptop` (`nanodesu`). `base` is what every host gets, so a setting that only
+the desktops want belongs in `desktop` or a module it imports, not in `core/`.
+Until December 2026 `dayo` combined `minimal` with `secret`, which already
+included everything in `minimal` but `locale.nix`.
 
 Home Manager profiles: `default.nix` holds shared basics, `desktop.nix` adds
 desktop, development, and SSH features, and `portable.nix` lists the tools of
@@ -87,7 +91,7 @@ the portable shell (see [portable.md](portable.md)).
   xwayland-satellite's wrapper and gamescope each reference their own
   (verified in the store paths).
 - Where Home Manager manages Zsh and Starship, it owns their initialization;
-  `modules/core/users.nix` disables the duplicate NixOS initialization while
+  `modules/desktop/user.nix` disables the duplicate NixOS initialization while
   keeping completion paths. Hosts without those features keep the NixOS
   defaults.
 - Desktop SSH authentication uses Home Manager's `ssh-agent`. The GCR SSH agent
@@ -143,10 +147,10 @@ the portable shell (see [portable.md](portable.md)).
 | Home Manager host-only additions                         | `hosts/<host>/home/default.nix`                          |
 | Reusable NixOS or Home Manager features                  | `modules/`                                               |
 | Profile aggregation                                      | `modules/profiles/`                                      |
-| NixOS login shell and global shell initialization        | `modules/core/users.nix`                                 |
+| Desktop login shell, device groups, and nh checkout path | `modules/desktop/user.nix`                               |
 | User-facing shell settings                               | `modules/home/shell/`                                    |
 | Desktop checkout of this repo and its `~nix` shortcut    | `modules/home/nix-config.nix`                            |
-| Default kernel (`dayo` overrides it in `hardware.nix`)   | `modules/core/boot.nix`                                  |
+| Desktop kernel and quiet boot (`dayo` keeps defaults)    | `modules/desktop/boot.nix`                               |
 | Input method: fcitx5 with karukan                        | `modules/core/i18n.nix`, `modules/input/karukan/`        |
 | Portable shell tools                                     | `modules/profiles/home/portable.nix`                     |
 | How the portable shell finds their configuration         | `modules/flake/portable.nix`                             |
@@ -160,6 +164,7 @@ the portable shell (see [portable.md](portable.md)).
 | Keep a host's Syncthing device ID across reinstalls      | `modules/syncthing/identity.nix` (see security.md)       |
 | Evaluated host and `flake.lock` invariants (nix-unit)    | `modules/flake/tests.nix`                                |
 | Checks that build or boot something, such as VM tests    | `modules/flake/checks.nix`                               |
+| CI jobs and the weekly `flake.lock` update pull request  | `.github/workflows/`                                     |
 
 The checkout lives at `~/.config/nix-config`, where `nh` expects it. zsh
 names it `~nix` (`cd ~nix`, or just `~nix` with `auto_cd`) instead of a

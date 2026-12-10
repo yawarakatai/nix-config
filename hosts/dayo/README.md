@@ -39,8 +39,12 @@ covered in [docs/security.md](../../docs/security.md#dayo).
 
 A hardware watchdog resets a hung system within 30 to 44 seconds (the SoC
 rounds systemd's 30-second timeout up to 44), and the kernel is LTS. The
-journal in `/var/log` survives reboots, so `journalctl -b -1` shows the boot
-before.
+watchdog only sees a hang that stops systemd, so the kernel also reboots 10
+seconds after a panic, and an oops counts as a panic. A soft lockup is only
+logged, because one under a heavy build can be a false alarm. Unlike the
+desktops, `dayo` keeps the lockup detectors and prints boot messages on its
+consoles. The journal in `/var/log` survives reboots, so `journalctl -b -1`
+shows the boot before, unless the kernel panicked before it was written.
 
 ### Consoles
 
@@ -87,17 +91,23 @@ lost at every reboot. `/nix` on the BC711 holds the store and `/nix/persist`,
 which keeps only the state listed in `modules/storage/ephemeral-root.nix`, such
 as the SSH host key that agenix decrypts with. A file edited by hand lasts until
 the next reboot; declare the change instead. Logins use bash, which needs no
-files in the home directory.
+files in the home directory, and `dayo` has no Home Manager (no
+`hosts/dayo/home/`), so nothing is set up there at boot either.
 
 ## Updates and deployment
 
-There are no unattended upgrades. Periodically run `nix flake update`, review
-`git diff flake.lock`, run `nix flake check --all-systems` (which includes the
-router VM test), deploy, and roll back to the previous generation if routing
-breaks. Keep the previous router available as a fallback.
+There are no unattended upgrades. Every Monday a workflow opens a
+`flake.lock: Update` pull request, and CI runs `nix flake check` (which
+includes the router VM test) and builds `dayo` on it. Review the lock changes,
+merge, deploy, and roll back to the previous generation if routing breaks. To
+update by hand, run `nix flake update`, review `git diff flake.lock`, and run
+`nix flake check --all-systems`. Keep the previous router available as a
+fallback.
 
 Build on `dayo` itself, because only `root` is a trusted Nix user, but deploy
-from another host, since a checkout on `dayo` is lost at reboot:
+from another host, since a checkout on `dayo` is lost at reboot. The Nix daemon
+builds at idle CPU and I/O priority, so routing and DNS stay responsive, and a
+build takes longer while the household keeps `dayo` busy:
 
 ```bash
 nixos-rebuild test --flake .#dayo --target-host dayo --build-host dayo --ask-sudo-password

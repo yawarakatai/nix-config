@@ -4,7 +4,7 @@
   ...
 }:
 let
-  inherit (inputs.nixpkgs.lib) filterAttrs nixosSystem;
+  inherit (inputs.nixpkgs.lib) filterAttrs nixosSystem optionals;
 
   mkHost =
     hostname: profileModule:
@@ -13,6 +13,10 @@ let
       system ? "x86_64-linux",
       username ? "yawarakatai",
     }:
+    let
+      # A host without Home Manager additions gets no Home Manager at all.
+      home = ../../hosts/${hostname}/home;
+    in
     nixosSystem {
       inherit system;
       specialArgs = { inherit inputs self username; };
@@ -26,18 +30,20 @@ let
           system.stateVersion = "25.05";
         }
         ../../hosts/${hostname}
+      ]
+      ++ optionals (builtins.pathExists home) [
         inputs.home-manager.nixosModules.home-manager
         (_: {
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
-            users.${username} = import ../../hosts/${hostname}/home;
+            users.${username} = import home;
             extraSpecialArgs = { inherit inputs self username; };
             backupFileExtension = "backup";
           };
         })
-        profileModule
       ]
+      ++ [ profileModule ]
       ++ extraModules;
     };
 
@@ -47,10 +53,7 @@ in
     nixosConfigurations = {
       desuwa = mkHost "desuwa" ../profiles/system/desktop-niri.nix { };
 
-      dayo = mkHost "dayo" ../profiles/system/minimal.nix {
-        system = "aarch64-linux";
-        extraModules = [ ../profiles/system/secret.nix ];
-      };
+      dayo = mkHost "dayo" ../profiles/system/base.nix { system = "aarch64-linux"; };
 
       nanodesu = mkHost "nanodesu" ../profiles/system/laptop.nix { };
 
