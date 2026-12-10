@@ -200,3 +200,11 @@ Noctalia starts, so copied passwords do not persist across sessions.
 - **Disk encryption:** none. An unattended router cannot unlock a disk at boot
   and the board has no TPM. Physical theft exposes `dayo`'s host key and
   therefore only `dayo`'s own secrets.
+- **DNS rebinding:** a web page can point its own public name at a LAN
+  address and then talk to LAN devices from the browser. LAN clients therefore
+  ask unbound, which forwards to resolved and removes private addresses
+  (RFC 1918, loopback, link-local, ULA, and the DS-Lite range) from answers;
+  `dayo`'s own name answers with its LAN address. `100.64.0.0/10` passes, because
+  public names may point at Tailscale addresses on purpose. unbound listens on
+  the LAN address only and answers only `192.168.1.0/24`. The `dayo-router` VM
+  test resolves a public name that points into the LAN.

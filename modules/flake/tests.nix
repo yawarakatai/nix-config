@@ -451,6 +451,26 @@ in
           };
         };
 
+        # A public name must not resolve to a LAN address for LAN clients (DNS rebinding).
+        "test answers the LAN only through a resolver that drops private addresses" =
+          let
+            unbound = config.services.unbound.settings.server;
+          in
+          {
+            expr = {
+              inherit (unbound) interface ip-freebind infra-keep-probing;
+              dropsLanAddresses = lib.elem "192.168.0.0/16" unbound.private-address;
+              resolvedOnLan = config.services.resolved.settings.Resolve ? DNSStubListenerExtra;
+            };
+            expected = {
+              interface = [ "192.168.1.1" ];
+              ip-freebind = true;
+              infra-keep-probing = true;
+              dropsLanAddresses = true;
+              resolvedOnLan = false;
+            };
+          };
+
         # A host key on the tmpfs root would be replaced at boot and leave every secret undecryptable.
         "test keeps its agenix identity off the tmpfs root" = {
           expr = {
