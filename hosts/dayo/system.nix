@@ -38,4 +38,10 @@
     nanodesu = "150G";
     kamo = "150G";
   };
+
+  # dayo builds its own system; routing and DNS come first while it does.
+  nix = {
+    daemonCPUSchedPolicy = "idle";
+    daemonIOSchedClass = "idle";
+  };
 }

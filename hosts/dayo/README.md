@@ -94,7 +94,9 @@ router VM test), deploy, and roll back to the previous generation if routing
 breaks. Keep the previous router available as a fallback.
 
 Build on `dayo` itself, because only `root` is a trusted Nix user, but deploy
-from another host, since a checkout on `dayo` is lost at reboot:
+from another host, since a checkout on `dayo` is lost at reboot. The Nix daemon
+builds at idle CPU and I/O priority, so routing and DNS stay responsive, and a
+build takes longer while the household keeps `dayo` busy:
 
 ```bash
 nixos-rebuild test --flake .#dayo --target-host dayo --build-host dayo --ask-sudo-password
