@@ -21,7 +21,7 @@ modules/
   flake/                   # flake-parts entry modules: hosts, portable shell, checks, nix-unit tests, dev shell, packages (install-host, diff-config)
   profiles/                # aggregators only (system/, home/)
   core/                    # boot, Nix, users, locale, and networking for every host
-  desktop/                 # Wayland desktop: Niri, Noctalia, greetd
+  desktop/                 # Wayland desktop: Niri, Noctalia, greetd, and the desktop kernel and boot
   gaming/                  # Steam, Jovian, and the headless Remote Play host
   hardware/ laptop/        # device support
   input/                   # keyboard and mouse support, the karukan input method (see its README)
@@ -146,7 +146,7 @@ the portable shell (see [portable.md](portable.md)).
 | NixOS login shell and global shell initialization        | `modules/core/users.nix`                                 |
 | User-facing shell settings                               | `modules/home/shell/`                                    |
 | Desktop checkout of this repo and its `~nix` shortcut    | `modules/home/nix-config.nix`                            |
-| Default kernel (`dayo` overrides it in `hardware.nix`)   | `modules/core/boot.nix`                                  |
+| Desktop kernel and quiet boot (`dayo` keeps defaults)    | `modules/desktop/boot.nix`                               |
 | Input method: fcitx5 with karukan                        | `modules/core/i18n.nix`, `modules/input/karukan/`        |
 | Portable shell tools                                     | `modules/profiles/home/portable.nix`                     |
 | How the portable shell finds their configuration         | `modules/flake/portable.nix`                             |

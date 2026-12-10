@@ -3,6 +3,7 @@
 {
   imports = [
     ./secret.nix
+    ../../desktop/boot.nix
     ../../github/system.nix
     ../../security/yubikey.nix
     ../../ssh/system.nix

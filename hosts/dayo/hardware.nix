@@ -1,17 +1,26 @@
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   hardware.enableRedistributableFirmware = true;
 
   boot = {
     # A router favors fewer kernel regressions over new hardware support.
-    kernelPackages = lib.mkForce pkgs.linuxPackages;
+    kernelPackages = pkgs.linuxPackages;
 
     # The debug UART is the way in when the network itself is broken.
     kernelParams = [
       "console=tty0"
       "console=ttyS2,1500000n8"
     ];
+
+    # The watchdog below only sees a hang that stops systemd. A panic reboots
+    # after 10 seconds instead of waiting for it, and an oops or a CPU stuck in
+    # the kernel becomes a panic, so a half-broken kernel does not keep routing.
+    kernel.sysctl = {
+      "kernel.panic" = 10;
+      "kernel.panic_on_oops" = 1;
+      "kernel.softlockup_panic" = 1;
+    };
 
     # The onboard RTL8852BE Wi-Fi lacks Japanese radio certification; keep it from transmitting
     # even if the firmware's devicetree, which leaves its slot on, is ever booted.
