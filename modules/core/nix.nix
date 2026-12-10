@@ -1,4 +1,4 @@
-{ username, ... }:
+_:
 
 {
   nix = {
@@ -32,6 +32,5 @@
       enable = true;
       extraArgs = "--keep-since 4d --keep 5";
     };
-    flake = "/home/${username}/.config/nix-config";
   };
 }

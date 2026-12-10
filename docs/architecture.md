@@ -21,7 +21,7 @@ modules/
   flake/                   # flake-parts entry modules: hosts, portable shell, checks, nix-unit tests, dev shell, packages (install-host, diff-config)
   profiles/                # aggregators only (system/, home/)
   core/                    # boot, Nix, users, locale, and networking for every host
-  desktop/                 # Wayland desktop: Niri, Noctalia, greetd, and the desktop kernel and boot
+  desktop/                 # Wayland desktop (Niri, Noctalia, greetd), desktop kernel and boot, login shell and groups
   gaming/                  # Steam, Jovian, and the headless Remote Play host
   hardware/ laptop/        # device support
   input/                   # keyboard and mouse support, the karukan input method (see its README)
@@ -90,7 +90,7 @@ the portable shell (see [portable.md](portable.md)).
   xwayland-satellite's wrapper and gamescope each reference their own
   (verified in the store paths).
 - Where Home Manager manages Zsh and Starship, it owns their initialization;
-  `modules/core/users.nix` disables the duplicate NixOS initialization while
+  `modules/desktop/user.nix` disables the duplicate NixOS initialization while
   keeping completion paths. Hosts without those features keep the NixOS
   defaults.
 - Desktop SSH authentication uses Home Manager's `ssh-agent`. The GCR SSH agent
@@ -146,7 +146,7 @@ the portable shell (see [portable.md](portable.md)).
 | Home Manager host-only additions                         | `hosts/<host>/home/default.nix`                          |
 | Reusable NixOS or Home Manager features                  | `modules/`                                               |
 | Profile aggregation                                      | `modules/profiles/`                                      |
-| NixOS login shell and global shell initialization        | `modules/core/users.nix`                                 |
+| Desktop login shell, device groups, and nh checkout path | `modules/desktop/user.nix`                               |
 | User-facing shell settings                               | `modules/home/shell/`                                    |
 | Desktop checkout of this repo and its `~nix` shortcut    | `modules/home/nix-config.nix`                            |
 | Desktop kernel and quiet boot (`dayo` keeps defaults)    | `modules/desktop/boot.nix`                               |

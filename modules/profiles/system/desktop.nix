@@ -4,6 +4,7 @@
   imports = [
     ./base.nix
     ../../desktop/boot.nix
+    ../../desktop/user.nix
     ../../github/system.nix
     ../../security/yubikey.nix
     ../../ssh/system.nix

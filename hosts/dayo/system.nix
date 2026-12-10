@@ -1,15 +1,6 @@
-{
-  lib,
-  pkgs,
-  username,
-  ...
-}:
+{ lib, ... }:
 
 {
-  # The home directory is a tmpfs and Home Manager sets up no zsh here, so zsh
-  # would ask to create ~/.zshrc at the first login after every boot.
-  users.users.${username}.shell = lib.mkForce pkgs.bashInteractive;
-
   # Predictable names follow PCIe bus numbers, which the devicetree assigns
   # differently between the firmware's and the kernel's copy.
   systemd.network.links = {
