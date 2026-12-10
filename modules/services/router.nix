@@ -40,10 +40,8 @@ in
         filterForward = true;
         # The network edge must drop spoofed sources; nixpkgs defaults to loose.
         checkReversePath = "strict";
-        # IPv4 forwarding to the tunnel comes from networking.nat.
-        extraForwardRules = ''
-          iifname "${cfg.lan}" oifname "${cfg.wan}" accept
-        '';
+        # The only forward rule, LAN to the tunnel, comes from networking.nat.
+        # IPv6 forwarding is off, so a LAN-to-WAN rule would never match.
         interfaces.${cfg.lan} = {
           allowedTCPPorts = [
             22

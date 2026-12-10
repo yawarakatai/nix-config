@@ -183,6 +183,9 @@ Noctalia starts, so copied passwords do not persist across sessions.
   every server `dayo` contacts.
 - **SSH:** only keys declared in the configuration log in;
   `~/.ssh/authorized_keys` is ignored, so a foothold cannot plant a login key.
+  `AllowUsers` admits only the admin and `borg`, the backup repositories'
+  user, so a key declared for any other account is refused, and only `wheel`
+  may run sudo (`execWheelOnly`).
 - **Backups:** each client's borg repository is append-only, reached through
   the existing SSH server, and authenticated by the client's host key. Clients
   encrypt with `repokey-blake2`, so `dayo` never holds a passphrase. Each
