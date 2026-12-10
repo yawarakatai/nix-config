@@ -104,7 +104,11 @@
                   aftr = "2001:db8::1";
                 };
                 services.openssh.enable = true;
-                environment.systemPackages = [ pkgs.curl ];
+                environment.systemPackages = [
+                  pkgs.curl
+                  # rdisc6 shows which router advertisements reach the LAN interface.
+                  pkgs.ndisc6
+                ];
                 # The simulated AFTR's tunnel needs a known remote address.
                 systemd.network.networks."10-wan".ipv6AcceptRAConfig.Token = lib.mkForce "::2";
               };
@@ -119,7 +123,12 @@
               };
               systemd.network.networks."10-lan" = {
                 matchConfig.Name = "lan";
-                networkConfig.DHCP = "ipv4";
+                networkConfig = {
+                  DHCP = "ipv4";
+                  # Plays a LAN device that announces itself as the preferred IPv6 router.
+                  IPv6SendRA = true;
+                };
+                ipv6SendRAConfig.RouterPreference = "high";
               };
               environment.systemPackages = with pkgs; [
                 curl
@@ -147,6 +156,13 @@
             with subtest("LAN clients get no IPv6 default route"):
                 # The line delegates no prefix, so an RA would leave clients a route without an address.
                 client.fail("ip -6 route show default | grep -q .")
+
+            with subtest("A router advertisement from the LAN does not route the router"):
+                # The client's RA reaches the router, so a missing route below is the config's doing.
+                router.wait_until_succeeds("rdisc6 -1 -w 1000 lan | grep -qi 'preference.*high'", timeout=60)
+                router.fail("ip -6 route show default dev lan | grep -q .")
+                router.succeed("ip -6 route show default | grep -q 'dev wan'")
+                client.succeed("curl -sf --max-time 3 http://203.0.113.1:8000/")
 
             with subtest("Router services answer on the LAN"):
                 client.succeed("nc -z -w 3 192.168.1.1 22")

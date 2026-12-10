@@ -214,6 +214,9 @@ in
           networkConfig = {
             DHCPServer = true;
             ConfigureWithoutCarrier = true;
+            # networkd accepts RAs on any link without IPv6 forwarding, as here, so a LAN
+            # device announcing itself as a router would carry the router's own IPv6.
+            IPv6AcceptRA = false;
           };
           dhcpServerConfig = {
             PoolOffset = 100;
