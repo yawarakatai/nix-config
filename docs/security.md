@@ -163,6 +163,13 @@ Noctalia starts, so copied passwords do not persist across sessions.
   `prefixstable` it is a hash input, not the secret. Changing the machine ID,
   for example by reinstalling, changes the address. The link-local address
   remains EUI-64, which only that link can see.
+- **LAN router advertisements:** `dayo` ignores them (`IPv6AcceptRA = false`
+  on the LAN). networkd accepts RAs on any link without IPv6 forwarding, and
+  `dayo` forwards no IPv6, so until December 2026 any LAN device could announce
+  itself as a high-preference router, whose route (metric 512) would win over
+  the WAN's (1024 at medium preference) and carry `dayo`'s own IPv6: DNS over
+  TLS, time sync, and possibly the DS-Lite tunnel. A nix-unit test pins the
+  setting, and the `dayo-router` VM test has the LAN client send such an RA.
 - **Ping:** `dayo` answers no echo request from the WAN or the tunnel, so
   probes get no reply at all; the LAN can still ping it. nixpkgs'
   `allowPing = false` was not enough: it covers only IPv4, and its input chain

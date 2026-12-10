@@ -385,6 +385,12 @@ in
           expected = "prefixstable";
         };
 
+        # A LAN device's RA would otherwise route the router's own IPv6 through that device.
+        "test ignores router advertisements on the LAN" = {
+          expr = config.systemd.network.networks."30-lan".networkConfig.IPv6AcceptRA;
+          expected = false;
+        };
+
         # The onboard Wi-Fi lacks Japanese radio certification.
         "test never loads the onboard Wi-Fi driver" = {
           expr = lib.subtractLists config.boot.blacklistedKernelModules rtw89;
