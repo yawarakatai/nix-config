@@ -125,7 +125,6 @@
                 services.openssh.enable = true;
                 environment.systemPackages = [
                   pkgs.curl
-                  pkgs.dig
                   # rdisc6 shows which router advertisements reach the LAN interface.
                   pkgs.ndisc6
                 ];
@@ -199,20 +198,6 @@
                     timeout=60,
                 )
                 client.fail("dig +short +time=2 +tries=1 @192.168.1.1 rebind.example.com A | grep -q .")
-                # DEBUG (temporary): show what each resolver answers.
-                for cmd in [
-                    "dig +time=2 +tries=1 @192.168.1.1 router A",
-                    "dig +time=2 +tries=1 @192.168.1.1 rebind.example.com A",
-                ]:
-                    print(client.execute(cmd)[1])
-                for cmd in [
-                    "dig +time=2 +tries=1 @127.0.0.53 router A",
-                    "dig +time=2 +tries=1 @127.0.0.53 rebind.example.com A",
-                    "resolvectl query router",
-                    "hostname; cat /etc/unbound/unbound.conf",
-                    "journalctl -u unbound --no-pager | tail -30",
-                ]:
-                    print(router.execute(cmd + " 2>&1")[1])
                 # The router's own name keeps its LAN address.
                 client.succeed("dig +short +time=2 +tries=1 @192.168.1.1 router A | grep -qx 192.168.1.1")
 
