@@ -64,7 +64,9 @@ The `ssh` command uses the bundled configuration. It reads the YubiKey handles
 from `~/.ssh/yubikey_5` and `~/.ssh/yubikey_5c` and pins host keys alongside
 your own `~/.ssh/known_hosts`. The handles are resident on each key; export them
 once with `cd ~/.ssh && ssh-keygen -K` (PIN required) and rename the
-`id_ed25519_sk_rk_nix-config` file to `yubikey_5` or `yubikey_5c`.
+`id_ed25519_sk_rk_nix-config` file to `yubikey_5` or `yubikey_5c`. The desktops
+are reached through Tailscale MagicDNS (see [security.md](security.md#ssh)), so
+only from a machine in the tailnet.
 
 ## How it works
 

@@ -53,12 +53,10 @@ in
             hostKeyAlias = host;
             # The hosts' account (modules/flake/nixos.nix); the local user differs in the portable shell.
             user = "yawarakatai";
-            # dayo is the router, so its LAN address is fixed; the others answer mDNS.
-            hostname = if host == "dayo" then "192.168.1.1" else "${host}.local";
-            # mDNS also answers with an IPv6 link-local address, which resolved hands to
-            # getaddrinfo without its interface scope, so connect() fails; the LAN has no other IPv6.
-            addressFamily = "inet";
           }
+          # dayo is the router, so its LAN address is fixed. The desktops are reached by
+          # their bare name through Tailscale MagicDNS (see docs/security.md#ssh).
+          // lib.optionalAttrs (host == "dayo") { hostname = "192.168.1.1"; }
         ) installedHosts
         // {
           "*" = {

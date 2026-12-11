@@ -104,17 +104,26 @@ re-encrypting alone protects only future values.
   `ssh -o HostKeyAlias=<host> <address>` verifies a host whose DHCP address
   changed. GitHub's key comes from `https://api.github.com/meta`.
 - `ssh <host>` connects to `dayo` at its fixed `192.168.1.1` and to the
-  desktops at `<host>.local`, resolved by mDNS: resolved answers for its own
-  name, and `modules/services/mdns.nix` opens UDP 5353 on every desktop. A
-  forged mDNS answer can only redirect the connection, which the pinned host key
-  then refuses. The client resolves these names over IPv4 only
-  (`AddressFamily inet`): resolved may answer only with the IPv6 link-local
-  address, and glibc returns it without its interface scope, so `connect()`
-  fails with `Invalid argument` (seen with `kamo` in December 2026). The cost is that a laptop also answers its name on other
-  networks, which was accepted because SSH between these hosts is rarely needed
-  away from home (it would also need a YubiKey carried along). Rejected in December 2026: static DHCP leases with names on
-  `dayo`, which need each NIC's MAC address maintained and a router change;
-  Tailscale MagicDNS, which needs an outside account for a LAN-only need.
+  desktops by their bare name, which Tailscale MagicDNS resolves through the
+  search domain that `tailscaled` gives resolved. The tailnet's domain is
+  therefore not in this public repository. A forged answer can only redirect
+  the connection, which the pinned host key then refuses. The connection
+  depends on Tailscale being up and logged in on both ends. Bare names have no other
+  answer: LLMNR's port is closed on the desktops, and a lookup of `kamo` over
+  LLMNR found nothing (December 2026).
+- mDNS (`<host>.local`) was used until December 2026 and dropped because it
+  failed intermittently with `Could not resolve hostname`. resolved answers a
+  lookup for both address families from whichever mDNS scope replies first, so
+  sometimes with only the IPv6 link-local address, and caches that. NixOS sends
+  every glibc lookup through nscd (nsncd), which asks for both families even
+  when the caller wants IPv4 only, so `AddressFamily inet` then found nothing;
+  without it, `connect()` to the unscoped link-local address failed with
+  `Invalid argument`. Seen from `desuwa`: `resolvectl query -4 kamo.local`
+  always succeeded while `getent ahostsv4 kamo.local` failed, and strace showed
+  `getent` asking `/var/run/nscd/socket`. Also rejected: closing mDNS over IPv6
+  so only IPv4 answers arrive (works around resolved and nscd instead of
+  avoiding them), and static DHCP leases with names on `dayo` (each NIC's MAC
+  address to maintain).
 - To rotate user keys: create new keys on both YubiKeys with the options above,
   store the handles in `secrets/yubikey-5-sk.age` and `secrets/yubikey-5c-sk.age`
   as in "Replace a value", update `secrets/keys.nix`, add the public keys to
