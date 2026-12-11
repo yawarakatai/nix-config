@@ -107,10 +107,9 @@ expected to be the tighter limit for parallel Lean builds.
 
 ## Power limit for builds
 
-Measured in December 2026 (see below): the firmware's balanced profile, which
-holds the package near 15 W, is already the sweet spot for Lean builds, so no
-power limit is pinned. Revisit only if builds become more parallel or the
-balanced profile stops holding 15 W.
+Measured in December 2026 (see below): a 15 W limit is the sweet spot for
+Lean builds. Nothing in this configuration sets it, and where the 15 W seen
+after boot comes from is still open, so it is not yet pinned either.
 
 - asus-armoury's `ppt_pl{1_spl,2_sppt,3_fppt}/current_value` show 30/43/53 W
   after boot, but they are cached values, not what the firmware enforces: a
@@ -119,6 +118,18 @@ balanced profile stops holding 15 W.
   draw from RAPL (`/sys/class/powercap/intel-rapl:0/energy_uj`, root-only) or
   amdgpu's `PPT` sensor, never from these files. Ranges: SPL 7–30 W, SPPT
   15–43 W, FPPT 15–53 W.
+- Writing `/sys/firmware/acpi/platform_profile` applies the firmware's own
+  limits for that profile, again without updating the files above. Under 16
+  busy loops (amdgpu `PPT` sensor): quiet about 13 W; balanced 25 W for about
+  5 s, then 19–20 W; performance 54 W, sinking to 35–38 W as it reaches 95 °C.
+  Balanced after a switch (20 W) thus differs from balanced after boot
+  (15 W). Unresolved: whether the EC keeps the last limit written across
+  reboots (for example by Steam's TDP slider) or the firmware applies a
+  different table at boot. A reboot, then the same busy loops without writing
+  anything, would tell them apart. Steam's TDP slider goes through
+  steamos-manager, whose Ally config switches to the performance profile and
+  writes asus-armoury; whether a per-game limit reverts after the game exits
+  is unverified.
 - Method: a muri checkout at 874607c (Lean 4.34.1) fully built, then 25 leaf
   modules (16 test modules and `Lab.Front.ParserCheck` with what they pull in)
   deleted and rebuilt with `lake build` at each limit, SPPT and FPPT equal to
