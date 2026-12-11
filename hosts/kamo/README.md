@@ -103,6 +103,55 @@ expected to be the tighter limit for parallel Lean builds.
   Gaming Mode. With it stopped the console stays lit, since console blanking is
   off (`consoleblank=0`).
 - Not yet measured: Gaming Mode's idle cost in RAM and power against a stopped
-  display manager, and Lean build time and energy at each power limit
-  (SPL 7–25 W via asus-armoury; 15/20/25 W at the balanced profile). Decide on
-  a headless boot entry and a fixed power limit from those numbers.
+  display manager. Decide on a headless boot entry from it.
+
+## Power limit for builds
+
+Measured in December 2026 (see below): the firmware's balanced profile, which
+holds the package near 15 W, is already the sweet spot for Lean builds, so no
+power limit is pinned. Revisit only if builds become more parallel or the
+balanced profile stops holding 15 W.
+
+- asus-armoury's `ppt_pl{1_spl,2_sppt,3_fppt}/current_value` show 30/43/53 W
+  after boot, but they are cached values, not what the firmware enforces: a
+  build under the balanced profile drew a steady 15 W until the same 30/43/53
+  was written back, after which it rose to 30–50 W at once. Read the actual
+  draw from RAPL (`/sys/class/powercap/intel-rapl:0/energy_uj`, root-only) or
+  amdgpu's `PPT` sensor, never from these files. Ranges: SPL 7–30 W, SPPT
+  15–43 W, FPPT 15–53 W.
+- Method: a muri checkout at 874607c (Lean 4.34.1) fully built, then 25 leaf
+  modules (16 test modules and `Lab.Front.ParserCheck` with what they pull in)
+  deleted and rebuilt with `lake build` at each limit, SPPT and FPPT equal to
+  SPL (15 W at most below SPL 15, their floor), display manager stopped,
+  cooled below 50 °C before each run. Energy is RAPL package energy, so it
+  excludes the screen, RAM and conversion losses. The run is about 60% fully
+  parallel (16 threads) and ends with one long module alone.
+
+  | SPL (W) | time (s) | energy (kJ) | avg (W) | max Tctl (°C) |
+  | ------: | -------: | ----------: | ------: | ------------: |
+  |       8 |      539 |        4.35 |     8.1 |            51 |
+  |      10 |      415 |        4.51 |    10.8 |            61 |
+  |      12 |      358 |        4.63 |    13.0 |            68 |
+  |      15 |      340 |        5.09 |    15.0 |            81 |
+  |      18 |      324 |        5.76 |    17.8 |            87 |
+  |      21 |      313 |        6.17 |    19.7 |            92 |
+  |      25 |      307 |        6.62 |    21.6 |            94 |
+  |      30 |      301 |        7.14 |    23.7 |            95 |
+
+- In the parallel part, energy stays near 3.0–3.1 kJ from 8 to 15 W while time
+  falls from 381 to 209 s: below 15 W the fixed SoC power dominates. Above
+  15 W time falls slowly (173 s at 30 W) and energy rises (4.9 kJ). The lone
+  tail takes about 130 s at any SPL from 12 W up, because it is bound by
+  single-core boost, not by the limit.
+- From 21 W up the SoC reaches 92–95 °C under the balanced fan curve and
+  throttles below its limit (a full build at 30 W averaged 22–25 W at 95 °C).
+- Two repeats at 15 W agreed within 1% (340.1 and 343.3 s). EPP `power`
+  against `balance_performance` changed nothing at 15 or 21 W, since the limit
+  binds first. Turning boost off saves energy only in the lone tail (190 s at
+  7 W against 130 s at 15 W) and costs 15–25% in total time, the same trade as
+  simply lowering SPL to 10–12 W.
+- Idle with the display manager stopped: 3.7 W by RAPL (6.4 W by amdgpu's
+  `PPT` sensor, which reads higher at idle and matches RAPL under load). Over a
+  day, idle (about 90 Wh) outweighs the difference between limits (about
+  0.6 Wh per run of this workload between 15 and 30 W), so the limit matters
+  more for heat and fan noise than for the electricity bill.
