@@ -38,6 +38,7 @@
 
   - In the same change, record in a committed Markdown file what the code cannot show: what was verified and how, what was decided and why, what was tried and failed, and what is still undecided. Use the project's existing docs where they fit.
   - The conversation, agent memory, published artifacts, and temporary files do not count; they do not travel with the repository.
+  - In Japanese text, write a technical term as its usual katakana loanword (コンストラクタ, プレリュード, プリミティブ, コア), not as a coined kanji translation (構成子, 前置き, 原始命令, 核). Kanji terms that are the established ones stay (型, 関数, 再帰, 型推論).
 
   ## Git
 
