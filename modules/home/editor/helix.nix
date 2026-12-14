@@ -281,6 +281,17 @@ lib.mkMerge [
               "vu"
             ];
           }
+          {
+            name = "tyfu";
+            scope = "source.tyfu";
+            injection-regex = "tyfu";
+            file-types = [ "tyfu" ];
+            comment-token = "#";
+            indent = {
+              tab-width = 2;
+              unit = "  ";
+            };
+          }
         ];
 
         # Language server configurations
