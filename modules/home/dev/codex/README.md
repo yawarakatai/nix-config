@@ -19,12 +19,13 @@ state, survive. Removing a declaration also requires deleting the old key
 from the local file. Start a new session to pick up changes.
 
 Scroll directly in chat with `Ctrl+Alt+i` / `Ctrl+Alt+e` for single rows or
-`PageUp` / `PageDown` for half pages. `Ctrl+t` toggles command details and
+`Ctrl+Alt+y` / `Ctrl+Alt+u` for half pages in Ghostty. These send `PageUp` /
+`PageDown` to any foreground application. `Ctrl+t` toggles command details and
 keeps the composer focused. In 0.177.4 only unmodified page keys use pager
 movement bindings in chat. The other pager shortcuts apply in separate
 views such as static help.
 
-Ghostty's `Alt+s` opens the terminal screen in Helix. This includes normal
+Ghostty's `Alt+s` opens a snapshot in Helix in a new window. This includes normal
 shell history. On the alternate screen only the visible output is available,
 so scroll to the desired part of the conversation in Codex first.
 

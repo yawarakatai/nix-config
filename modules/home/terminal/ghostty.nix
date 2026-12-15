@@ -60,6 +60,9 @@ lib.mkMerge [
           # Scrollback
           "alt+y=scroll_page_fractional:-0.5"
           "alt+u=scroll_page_fractional:0.5"
+          # Send unmodified PageUp/PageDown to the foreground app (e.g. Codex).
+          "ctrl+alt+y=csi:5~"
+          "ctrl+alt+u=csi:6~"
           # The screen includes history and visible rows. History alone is empty in a TUI.
           "alt+s=write_screen_file:open,plain"
 
