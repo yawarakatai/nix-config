@@ -15,7 +15,13 @@
       approvals_reviewer = "auto_review";
       sandbox_mode = "workspace-write";
 
-      # Match Helix's Colemak-DH movement without changing composer shortcuts.
+      # The composer keeps focus even when Ctrl+t shows command details.
+      tui.keymap.chat = {
+        scroll_up = "ctrl-alt-i";
+        scroll_down = "ctrl-alt-e";
+      };
+
+      # Only unmodified PageUp/Down reach the pager bindings from chat.
       tui.keymap.pager = {
         scroll_up = [
           "up"
@@ -25,8 +31,22 @@
           "down"
           "e"
         ];
-        half_page_up = "ctrl-y";
-        half_page_down = "ctrl-u";
+        page_up = [
+          "shift-space"
+          "ctrl-b"
+        ];
+        page_down = [
+          "space"
+          "ctrl-f"
+        ];
+        half_page_up = [
+          "pageup"
+          "ctrl-y"
+        ];
+        half_page_down = [
+          "pagedown"
+          "ctrl-u"
+        ];
       };
 
       shell_environment_policy = {

@@ -18,11 +18,15 @@ activation. Declared keys win. Other keys, including project trust and TUI
 state, survive. Removing a declaration also requires deleting the old key
 from the local file. Start a new session to pick up changes.
 
-Press `Ctrl+t` to review the transcript, then `i` / `e` to move up / down
-or `Ctrl+y` / `Ctrl+u` for half pages. Press `q` to return to the composer.
-The pager also handles static help. Ghostty's `Alt+s` opens a snapshot of
-terminal scrollback in the default text editor (Helix on desuwa). It can
-only include output the terminal retained, so use the transcript for Codex.
+Scroll directly in chat with `Ctrl+Alt+i` / `Ctrl+Alt+e` for single rows or
+`PageUp` / `PageDown` for half pages. `Ctrl+t` toggles command details and
+keeps the composer focused. In 0.177.4 only unmodified page keys use pager
+movement bindings in chat. The other pager shortcuts apply in separate
+views such as static help.
+
+Ghostty's `Alt+s` opens the terminal screen in Helix. This includes normal
+shell history. On the alternate screen only the visible output is available,
+so scroll to the desired part of the conversation in Codex first.
 
 [Auto-review](https://learn.chatgpt.com/docs/sandboxing/auto-review) handles
 requests such as writing Nix cache locks outside the workspace. It can use
