@@ -18,6 +18,12 @@ activation. Declared keys win. Other keys, including project trust and TUI
 state, survive. Removing a declaration also requires deleting the old key
 from the local file. Start a new session to pick up changes.
 
+Press `Ctrl+t` to review the transcript, then `i` / `e` to move up / down
+or `Ctrl+y` / `Ctrl+u` for half pages. Press `q` to return to the composer.
+The pager also handles static help. Ghostty's `Alt+s` opens a snapshot of
+terminal scrollback in the default text editor (Helix on desuwa). It can
+only include output the terminal retained, so use the transcript for Codex.
+
 [Auto-review](https://learn.chatgpt.com/docs/sandboxing/auto-review) handles
 requests such as writing Nix cache locks outside the workspace. It can use
 additional model calls and deny requests. Set `approvals_reviewer` to

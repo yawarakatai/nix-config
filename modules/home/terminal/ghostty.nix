@@ -60,6 +60,8 @@ lib.mkMerge [
           # Scrollback
           "alt+y=scroll_page_fractional:-0.5"
           "alt+u=scroll_page_fractional:0.5"
+          # Open a snapshot in the desktop's text editor (Helix).
+          "alt+s=write_scrollback_file:open,plain"
 
           # Window
           "alt+enter=new_window"

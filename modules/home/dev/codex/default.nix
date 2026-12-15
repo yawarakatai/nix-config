@@ -15,6 +15,20 @@
       approvals_reviewer = "auto_review";
       sandbox_mode = "workspace-write";
 
+      # Match Helix's Colemak-DH movement without changing composer shortcuts.
+      tui.keymap.pager = {
+        scroll_up = [
+          "up"
+          "i"
+        ];
+        scroll_down = [
+          "down"
+          "e"
+        ];
+        half_page_up = "ctrl-y";
+        half_page_down = "ctrl-u";
+      };
+
       shell_environment_policy = {
         "inherit" = "core";
         ignore_default_excludes = false;

@@ -1,8 +1,18 @@
 {
+  # Generic xdg-open ignores Terminal=true on Helix.desktop, leaving
+  # Ghostty scrollback snapshots without a terminal for hx.
+  xdg.desktopEntries.helix-ghostty = {
+    name = "Helix in Ghostty";
+    exec = "ghostty -e hx %F";
+    noDisplay = true;
+    mimeType = [ "text/plain" ];
+  };
+
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
       "inode/directory" = "yazi.desktop";
+      "text/plain" = "helix-ghostty.desktop";
       "text/html" = "zen-beta.desktop";
       "x-scheme-handler/http" = "zen-beta.desktop";
       "x-scheme-handler/https" = "zen-beta.desktop";
