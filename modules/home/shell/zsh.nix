@@ -14,8 +14,8 @@
       la = "ls -a";
       ll = "ls -la";
       tree = "eza --tree --git-ignore";
-      c = "claude";
-      cr = "claude -r";
+      c = "codex";
+      cr = "codex resume";
     };
 
     history = {

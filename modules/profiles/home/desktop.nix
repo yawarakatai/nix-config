@@ -5,7 +5,6 @@
     ./default.nix
     ../../home/nix-config.nix
     ../../home/dev
-    ../../home/dev/claude-code.nix
     ../../home/dev/codex
     ../../home/dev/pi-coding-agent.nix
     ../../home/dev/git-identity.nix
