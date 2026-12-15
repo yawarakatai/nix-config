@@ -1,9 +1,10 @@
 {
   # Generic xdg-open ignores Terminal=true on Helix.desktop, leaving
-  # Ghostty scrollback snapshots without a terminal for hx.
+  # Ghostty scrollback snapshots without a terminal for hx. Reuse the
+  # running Ghostty instance to avoid GTK startup on every snapshot.
   xdg.desktopEntries.helix-ghostty = {
     name = "Helix in Ghostty";
-    exec = "ghostty -e hx %F";
+    exec = "ghostty +new-tab -e hx %F";
     noDisplay = true;
     mimeType = [ "text/plain" ];
   };

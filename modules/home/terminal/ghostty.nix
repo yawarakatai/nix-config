@@ -42,8 +42,9 @@ lib.mkMerge [
           "-liga"
           "-calt"
         ];
-        quick-terminal-position = "bottom";
-        quick-terminal-autohide = false;
+        quick-terminal-position = "top";
+        quick-terminal-size = "45%";
+        quick-terminal-autohide = true;
 
         # Leave alt+f and alt+d to the shell and Claude Code (forward-word,
         # kill-word); search stays on Ghostty's default ctrl+shift+f.

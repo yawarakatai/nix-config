@@ -88,6 +88,10 @@ in
       "Mod+Space".spawn = sh "noctalia msg panel-toggle launcher";
       "Mod+D".spawn = sh "noctalia msg panel-toggle control-center";
       "Mod+Return".spawn = sh "exec ghostty +new-window --working-directory=\"$HOME\"";
+      "Mod+T".spawn = [
+        "ghostty"
+        "+toggle-quick-terminal"
+      ];
       "Mod+B".spawn = [ "zen-beta" ];
       "Mod+H".spawn = [ "nautilus" ];
 

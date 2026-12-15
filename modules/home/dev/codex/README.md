@@ -25,8 +25,9 @@ keeps the composer focused. In 0.177.4 only unmodified page keys use pager
 movement bindings in chat. The other pager shortcuts apply in separate
 views such as static help.
 
-Ghostty's `Alt+s` opens a snapshot in Helix in a new window. This includes normal
-shell history. On the alternate screen only the visible output is available,
+Ghostty's `Alt+s` opens a snapshot in a new Helix tab. Close it with
+`Space q` to return to the terminal. The snapshot includes normal shell
+history. On the alternate screen only the visible output is available,
 so scroll to the desired part of the conversation in Codex first.
 
 [Auto-review](https://learn.chatgpt.com/docs/sandboxing/auto-review) handles
