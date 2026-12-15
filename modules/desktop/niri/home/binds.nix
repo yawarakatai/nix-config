@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   ...
 }:
@@ -26,6 +27,7 @@ in
 
   wayland.windowManager.niri.settings.binds =
     let
+      useDdc = config.programs.noctalia.settings.brightness.enable_ddcutil or false;
       sh = spawn: [
         "sh"
         "-c"
@@ -102,8 +104,12 @@ in
       "XF86AudioLowerVolume".spawn = sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-";
       "XF86AudioMute".spawn = sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
       "XF86AudioMicMute".spawn = sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle";
-      "XF86MonBrightnessUp".spawn = sh "brightnessctl set 5%+";
-      "XF86MonBrightnessDown".spawn = sh "brightnessctl set 5%-";
+      "XF86MonBrightnessUp".spawn = sh (
+        if useDdc then "noctalia msg brightness-up" else "brightnessctl set 5%+"
+      );
+      "XF86MonBrightnessDown".spawn = sh (
+        if useDdc then "noctalia msg brightness-down" else "brightnessctl set 5%-"
+      );
 
       # --- System ---
       "Mod+Shift+Q".spawn = [ "force-close-window" ];

@@ -15,6 +15,11 @@ in
     ../../modules/input/keyboard/lofree.nix
   ];
 
+  # ddcutil's seat rules grant access to GPU I2C buses without exposing SMBus.
+  boot.kernelModules = [ "i2c-dev" ];
+  services.udev.packages = [ pkgs.ddcutil ];
+  environment.systemPackages = [ pkgs.ddcutil ];
+
   # Keep the factory-overclocked RTX 3080 near its best gaming efficiency point.
   systemd.services.nvidia-power-limit = {
     description = "Set NVIDIA GPU power limit";

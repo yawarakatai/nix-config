@@ -1,6 +1,8 @@
 { pkgs, ... }:
 
 {
+  programs.noctalia.settings.brightness.enable_ddcutil = true;
+
   home.packages = [
     pkgs.orca-slicer
     pkgs.obs-studio

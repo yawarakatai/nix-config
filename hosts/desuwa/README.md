@@ -6,6 +6,18 @@ runs only as the `steamhost` user, in a headless gamescope
 is needed, and nothing appears on the desktop. Games cannot be played on the
 local monitor.
 
+## Monitor brightness
+
+The INNOCN 32M2V on DP-3 reported brightness 35/100 via DDC/CI. Noctalia
+handles the bar slider and Niri brightness keys. To check the monitor directly,
+run `ddcutil getvcp 10` from the active desktop session, or set it with
+`ddcutil setvcp 10 35`. The user needs no group membership: ddcutil's udev
+rules grant the active seat access to the GPU's I2C buses.
+
+If the command works but the slider is missing, restart discovery with
+`systemctl --user restart noctalia.service` and check
+`journalctl --user -u noctalia.service -b -g ddcutil`.
+
 ## Status
 
 - Verified (manually, as the desktop user, before `steamhost` existed): a
