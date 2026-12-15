@@ -7,6 +7,8 @@
 ''
   # Global Agent Instructions
 
+  Reply in Japanese unless the user requests another language.
+
   ## Environment
 
   - The machine runs NixOS; most tools are not installed globally.
@@ -30,20 +32,20 @@
 
   ## Tests
 
-  - Where a project has tests, whatever failed once stays as a test that would catch it again: reproduce a bug with a failing test before fixing it, and do the same for a regression or a wrong assumption found along the way.
+  - Where a project has tests, reproduce bugs and regressions with a failing test before fixing them when practical. Keep the test if it reliably catches the defect.
   - Cover new logic that has non-obvious edge cases; do not add a test framework unasked.
   - Never weaken, skip, or delete a test to make it pass; fix the code or report the failure.
 
   ## Documentation
 
-  - In the same change, record in a committed Markdown file what the code cannot show: what was verified and how, what was decided and why, what was tried and failed, and what is still undecided. Use the project's existing docs where they fit.
-  - The conversation, agent memory, published artifacts, and temporary files do not count; they do not travel with the repository.
+  - Update existing project docs when a change affects future use or maintenance. Record lasting decisions, constraints and non-obvious verification steps. Include failed approaches or open questions only when useful to future maintainers.
   - In Japanese text, write a technical term as its usual katakana loanword (コンストラクタ, プレリュード, プリミティブ, コア), not as a coined kanji translation (構成子, 前置き, 原始命令, 核). Kanji terms that are the established ones stay (型, 関数, 再帰, 型推論).
 
   ## Git
 
-  - Before editing, commit any existing uncommitted changes as-is, so your work sits on top of them.
-  - After validation passes, commit the task as one Conventional Commit in English.
+  - Before editing, check Git status, including staged and untracked files. Flag pre-existing changes early and keep them separate. Commit them only when explicitly requested.
+  - After validation passes, commit your task changes as one Conventional Commit in English unless the user or project specifies otherwise. Preserve unrelated staged changes.
+  - Check Git status again before finishing. Report any remaining changes, including pre-existing ones, and say what still needs committing.
   - Do not push or rewrite history unless asked.
   - `gh` is read-only: for writes such as PRs or comments, give the user the command instead of seeking other credentials.
   - `git push` needs a physical FIDO key touch with no visible prompt: warn the user first, and never retry or change remote URLs.

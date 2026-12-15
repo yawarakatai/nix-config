@@ -150,7 +150,7 @@ the portable shell (see [portable.md](portable.md)).
 | Desktop login shell, device groups, and nh checkout path | `modules/desktop/user.nix`                               |
 | User-facing shell settings                               | `modules/home/shell/`                                    |
 | Desktop checkout of this repo and its `~nix` shortcut    | `modules/home/nix-config.nix`                            |
-| Global instructions shared by Claude Code and pi         | `modules/home/dev/agent-instructions.nix`                |
+| Global instructions for Claude Code, Codex and pi        | `modules/home/dev/agent-instructions.nix`                |
 | Desktop kernel and quiet boot (`dayo` keeps defaults)    | `modules/desktop/boot.nix`                               |
 | Input method: fcitx5 with karukan                        | `modules/core/i18n.nix`, `modules/input/karukan/`        |
 | Portable shell tools                                     | `modules/profiles/home/portable.nix`                     |

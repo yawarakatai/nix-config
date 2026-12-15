@@ -8,14 +8,20 @@ Update the version and both archive hashes in `package.nix` from the
 switch back to `pkgs.codex` once nixpkgs ships the required version. Keep the
 upstream bundle layout so the CLI can discover its companion tools.
 
-Run `codex login` if needed, then `codex -m gpt-6.3-astra`. The module leaves
-`~/.codex` alone: it neither manages credentials nor changes the default model.
-The bundled catalog confirms the model ID; account-side access is separate.
+Run `codex login` if needed, then `codex -m gpt-6.3-astra`. Credentials and
+model choice stay local. The bundled catalog confirms the model ID. Access
+depends on the account.
 
-On `desuwa`, the packaged CLI reported 0.177.4, its app server returned the model
-in `model/list` with an isolated `CODEX_HOME`, and `codex sandbox` ran a local
-command with the bundled bubblewrap. The app server warns when `bwrap` is not
-on `PATH`, but falls back to that bundled binary. No authenticated model
-request was made. `nh os build -H desuwa` succeeded, and `diff-config`
-showed the Codex addition on the three desktops with `dayo` and the portable
-shell unchanged.
+Home Manager links the shared instructions as `~/.codex/AGENTS.md` and merges
+the settings in `default.nix` into a writable `~/.codex/config.toml` at
+activation. Declared keys win. Other keys, including project trust and TUI
+state, survive. Removing a declaration also requires deleting the old key
+from the local file. Start a new session to pick up changes.
+
+[Auto-review](https://learn.chatgpt.com/docs/sandboxing/auto-review) handles
+requests such as writing Nix cache locks outside the workspace. It can use
+additional model calls and deny requests. Set `approvals_reviewer` to
+`"user"` for manual review. Keep the workspace sandbox enabled.
+
+The app server on desuwa warned when it had to fall back to the bundled
+bubblewrap. Putting the Nixpkgs binary on PATH cleared the startup warning.
