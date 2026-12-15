@@ -8,15 +8,29 @@ local monitor.
 
 ## Monitor brightness
 
-The INNOCN 32M2V on DP-3 reported brightness 35/100 via DDC/CI. Noctalia
-handles the bar slider and Niri brightness keys. To check the monitor directly,
+Noctalia controls the INNOCN 32M2V on DP-3 via DDC/CI from the bar slider
+and Niri brightness keys. Verified on the active desktop without sudo:
+`noctalia msg brightness-up DP-3 0.01` and the matching `brightness-down`
+changed the monitor from 50 to 51 and back. To check the monitor directly,
 run `ddcutil getvcp 10` from the active desktop session, or set it with
 `ddcutil setvcp 10 35`. The user needs no group membership: ddcutil's udev
 rules grant the active seat access to the GPU's I2C buses.
 
-If the command works but the slider is missing, restart discovery with
-`systemctl --user restart noctalia.service` and check
+If `i2c-dev` was loaded before the first switch with these rules, existing
+devices may still be root-only (EACCES). Reapply the rules once:
+
+```sh
+sudo udevadm control --reload
+sudo udevadm trigger --subsystem-match=i2c-dev --action=change --settle
+```
+
+If the slider is missing, press a brightness key to restart discovery. The
+first request may report `brightness control unavailable` while scanning.
+Check
 `journalctl --user -u noctalia.service -b -g ddcutil`.
+Detection was intermittent even with sudo. If it fails, retry or use
+`ddcutil --bus 8 getvcp 10` with the bus last reported for DP-3 in the log
+(8 during testing, subject to change).
 
 ## Status
 
