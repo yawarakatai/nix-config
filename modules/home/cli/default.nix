@@ -17,10 +17,9 @@
     duf
     dust
 
-    jq
+    ouch
 
     tokei
-    glow
     fastfetch
   ];
 }
