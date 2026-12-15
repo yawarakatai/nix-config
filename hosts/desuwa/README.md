@@ -32,6 +32,25 @@ Detection was intermittent even with sudo. If it fails, retry or use
 `ddcutil --bus 8 getvcp 10` with the bus last reported for DP-3 in the log
 (8 during testing, subject to change).
 
+The monitor's DDC replies over DisplayPort are unreliable, and Noctalia stops
+after four discovery attempts (about 20 s). After the boot on 2026-12-16 every
+reply had a valid header and a corrupt payload (`DDCRC_DDC_DATA` in
+`ddcutil --bus 8 --ddcdata getvcp 10`) for 25 minutes; the kernel, NVIDIA
+driver and system generation matched a boot where discovery had worked.
+ddcutil sleep multipliers from 0 to 3, `--use-file-io` and turning the
+monitor off and on through Niri did not help. Replies came back right after
+switching the mode and back, which retrains the DisplayPort link (observed
+once), and the output change made Noctalia rediscover the monitor by itself:
+
+```sh
+niri msg output DP-3 mode 3840x2160@60.000
+niri msg output DP-3 mode 3840x2160@144.000
+```
+
+Even then several of the ten reads behind one `getvcp` are corrupt and about
+one command in eight fails. The cable, the monitor firmware and the NVIDIA
+AUX channel are untested as causes.
+
 ## Status
 
 - Verified (manually, as the desktop user, before `steamhost` existed): a
