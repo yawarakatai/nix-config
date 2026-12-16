@@ -10,8 +10,6 @@
   imports = [
     ../../../modules/profiles/home/desktop.nix
     ../../../modules/home/services/ura.nix
-    # Agent multiplexer for coding agents run over SSH; see ../README.md.
-    ../../../modules/home/terminal/herdr.nix
   ];
 
   programs.noctalia.settings = {

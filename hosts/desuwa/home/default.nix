@@ -13,6 +13,5 @@
     ../../../modules/home/creative/godot.nix
     ../../../modules/home/creative/pixelorama.nix
     ../../../modules/home/services/ura.nix
-    ../../../modules/home/terminal/herdr.nix
   ];
 }

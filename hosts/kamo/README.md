@@ -75,14 +75,14 @@ expected to be the tighter limit for parallel Lean builds.
   so still young). logind keeps processes after logout
   (`KillUserProcesses=false`), so sessions should survive SSH disconnects and
   the Gaming Mode/Niri switch; not yet verified on the device.
-- For image paste in Codex, run `herdr --remote kamo` from `desuwa`.
+- For image paste in Codex, run `herdr --remote kamo` from `desuwa` or `nanodesu`.
   This lets herdr forward the local clipboard image on Ctrl+V. Starting
   herdr inside a plain SSH shell leaves Codex reading the remote clipboard.
   On `kamo` itself, start `herdr --session desktop` from a Niri terminal.
   This restored image paste when reattaching to the existing session
-  gave an X11 timeout. To reach that session from `desuwa`, use
+  gave an X11 timeout. To reach that session remotely, use
   `herdr --remote kamo --session desktop`.
-- `desuwa` and `kamo` share `modules/home/terminal/herdr.nix`. Its
+- The desktop profile imports `modules/home/terminal/herdr.nix`. Its
   bindings follow Ghostty's tabs (`prefix+n`/`o`/`t`) and Niri's workspaces
   (`prefix+y`/`u`); panes keep herdr's defaults because they are rarely used.
   `herdr config check` reported no conflicts with the remaining defaults (it

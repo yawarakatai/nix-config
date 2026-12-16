@@ -13,6 +13,7 @@
     ../../syncthing/home.nix
     ../../home/browser/zen-browser.nix
     ../../home/terminal/ghostty.nix
+    ../../home/terminal/herdr.nix
     ../../home/desktop/apps.nix
     ../../home/desktop/input-method.nix
     ../../input/karukan/home.nix
