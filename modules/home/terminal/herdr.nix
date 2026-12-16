@@ -11,6 +11,11 @@
     # write `onboarding = false` into it.
     onboarding = false;
 
+    ui = {
+      sidebar_start_collapsed = true;
+      sidebar_collapsed_mode = "hidden";
+    };
+
     keys = {
       previous_tab = "prefix+n";
       next_tab = "prefix+o";
