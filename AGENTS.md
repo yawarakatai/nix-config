@@ -30,11 +30,15 @@ Encrypted `.age` files, SSH public keys, and generated hardware configurations a
 
 ## Validation
 
-- Always: `nix flake check --all-systems` (read-only; treefmt is checked, not applied). Run `nix fmt` to fix formatting.
-- Desktop or system changes: also `nh os build -H desuwa`.
-- Refactors meant to preserve behavior: also `nix run .#diff-config -- <base-rev>` (default `HEAD`); every output must report `same`. For intended changes, check that its `nix-diff` output touches only what you meant to change.
-- Changes to the portable shell or the Home Manager modules it uses: also check that its tools still read their configuration (see `docs/portable.md`).
-- Run long commands (`nix flake check`, `nh os build`, `diff-config`) as background tasks where the agent harness supports them, rather than blocking in the foreground.
+Choose checks based on the change. Passing the applicable lightweight checks is sufficient to commit.
+
+- For documentation and agent instructions, review the diff and run `git diff --check`.
+- For small Nix edits, check syntax and formatting on the changed files.
+- For behavior changes, also evaluate the affected settings and run focused tests. For portable shell changes, check the affected tools as described in [docs/portable.md](docs/portable.md).
+- For refactors, compare the affected outputs with the base revision. Verify that only intended differences remain.
+- Reserve full checks, system builds and expensive comparisons (including `nix flake check --all-systems`, `nh os build` and the full `diff-config` run) for explicit user requests.
+- Run heavy jobs one at a time. On nanodesu, use `--max-jobs 1 --cores 1` for Nix builds unless the user requests different limits.
+- Report the checks performed and any relevant checks left unrun.
 
 ## Documentation
 
