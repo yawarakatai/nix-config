@@ -8,6 +8,13 @@
     plugins.toggle-pane = pkgs.yaziPlugins.toggle-pane;
 
     settings = {
+      mgr = {
+        linemode = "mtime";
+        sort_by = "mtime";
+        sort_reverse = true;
+        sort_dir_first = true;
+      };
+
       preview = {
         max_width = 3840;
         max_height = 2160;
