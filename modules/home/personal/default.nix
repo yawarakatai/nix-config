@@ -7,7 +7,7 @@
 {
   programs.ghostty.settings = {
     quick-terminal-position = "right";
-    quick-terminal-size = "38%";
+    quick-terminal-size = "40%";
     quick-terminal-autohide = true;
   };
 
