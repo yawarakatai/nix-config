@@ -18,10 +18,5 @@
 
   home.activation.personalWorkspace = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
     run ${pkgs.coreutils}/bin/mkdir -p "$HOME/.personal"/{memory,journal,projects,knowledge,inbox,attachments}
-
-    # Syncthing keeps ignore rules local. Seed them before desuwa initializes Git.
-    if [[ ! -e "$HOME/.personal/.stignore" && ! -L "$HOME/.personal/.stignore" ]]; then
-      run ${pkgs.coreutils}/bin/install -m 0644 ${pkgs.writeText "personal.stignore" ".git\n"} "$HOME/.personal/.stignore"
-    fi
   '';
 }

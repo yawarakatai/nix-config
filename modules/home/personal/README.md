@@ -5,11 +5,9 @@
 only to this launcher. Hiding the terminal keeps the conversation open.
 Quit Codex to use the shell in the same directory.
 
-Home Manager creates the directories and seeds a missing `.stignore` with
-`.git` before desuwa initializes Git. Syncthing keeps this file local.
-Keep the Git exclusion on every device. Subsequent activations preserve
-local edits. The regular `.gitignore` syncs with the notes and excludes
-`/.stignore`, `/.stfolder` and `/.stversions`.
+Home Manager creates the workspace directories. The regular `.gitignore`
+syncs with the notes and excludes `/.stignore`, `/.stfolder` and
+`/.stversions`. Syncthing keeps each device's `.stignore` local.
 
 Edit `~/.personal/AGENTS.md` directly. It syncs with the notes, so changing
 how assistants record and resume conversations requires no Nix rebuild.
@@ -21,9 +19,9 @@ peers as `sync`. Accept the separate share on the phone to use it there.
 Changes propagate when peers connect. Check for sync conflicts before
 editing the same note on another machine.
 
-Only [desuwa](../../../hosts/desuwa/home/default.nix) initializes Git.
-Review changes there with `git -C ~/.personal status` and commit selected
-files manually. No job snapshots notes. Syncthing propagates deletions too.
+Git metadata syncs with the notes, as it does in `~/sync`. Let Syncthing
+finish before running Git commands that change the repository or working
+tree on another device. Syncthing propagates deletions too.
 
 ## Migrating from managed instructions
 
@@ -38,13 +36,17 @@ exclude them from sync. Reactivating one can move a local edit to
 3. Activate the updated configuration on the other devices and let Syncthing
    deliver `AGENTS.md`. Verify it is a regular file before starting a new chat.
 
-## Migrating the ignore files
+## Sharing the existing Git history
 
-Pause the personal folder before switching a device with an existing Git
-repository so a scan cannot see Git metadata while the old links disappear.
-After activation, check that `.stignore` is a regular file containing `.git`.
-On the first device, save the three exclusions above in `.gitignore`, one
-per line. On other devices let it arrive through sync. Resume the folder
-and verify the active ignore patterns. If the old patterns persist after a
-scan, restart Syncthing. This was necessary on nanodesu after replacing a
-Home Manager link.
+Use the existing repository on desuwa as the source. Check its Git status
+and commit history, and verify that other devices have no independent
+repository before changing any ignore rules. Pause Git writes during the
+migration. Activate the new Home Manager configuration before editing the
+local ignore files so an older configuration cannot seed the exclusion again.
+
+1. Remove the `.git` rule from desuwa's `.stignore`, keeping other rules,
+   and rescan the personal folder.
+2. Remove the exclusion on each receiving device and wait for sync to finish.
+   Let Syncthing deliver the existing repository.
+3. On each computer, compare `git -C ~/.personal rev-parse HEAD` with
+   desuwa and check `git -C ~/.personal status --short`.
