@@ -4,7 +4,12 @@
 `~/.personal`. Hiding the terminal keeps the conversation open. Quit Codex
 to use the shell in the same directory.
 
-Home Manager creates the directories and manages `.stignore` and `.gitignore`.
+Home Manager creates the directories and seeds a missing `.stignore` with
+`.git` before desuwa initializes Git. Syncthing keeps this file local.
+Keep the Git exclusion on every device. Subsequent activations preserve
+local edits. The regular `.gitignore` syncs with the notes and excludes
+`/.stignore`, `/.stfolder` and `/.stversions`.
+
 Edit `~/.personal/AGENTS.md` directly. It syncs with the notes, so changing
 how assistants record and resume conversations requires no Nix rebuild.
 Only saved files carry over. Ask clients that do not load `AGENTS.md`
@@ -31,3 +36,14 @@ exclude them from sync. Reactivating one can move a local edit to
    already supplied a file, compare the two before merging any changes.
 3. Activate the updated configuration on the other devices and let Syncthing
    deliver `AGENTS.md`. Verify it is a regular file before starting a new chat.
+
+## Migrating the ignore files
+
+Pause the personal folder before switching a device with an existing Git
+repository so a scan cannot see Git metadata while the old links disappear.
+After activation, check that `.stignore` is a regular file containing `.git`.
+On the first device, save the three exclusions above in `.gitignore`, one
+per line. On other devices let it arrive through sync. Resume the folder
+and verify the active ignore patterns. If the old patterns persist after a
+scan, restart Syncthing. This was necessary on nanodesu after replacing a
+Home Manager link.
