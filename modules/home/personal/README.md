@@ -1,7 +1,7 @@
 # Personal workspace
 
 `Mod+T` toggles Ghostty's Quick Terminal. Its first Zsh starts Codex in
-`~/.personal` with GPT-6.2 Sol at low reasoning effort. These flags apply
+`~/.personal` with GPT-6.3 Astra at low reasoning effort. These flags apply
 only to this launcher. Hiding the terminal keeps the conversation open.
 Quit Codex to use the shell in the same directory.
 
