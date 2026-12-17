@@ -1,12 +1,18 @@
-_:
+{ pkgs, ... }:
 
 {
   programs.yazi = {
     enable = true;
     enableZshIntegration = true;
     shellWrapperName = "yy";
+    plugins.toggle-pane = pkgs.yaziPlugins.toggle-pane;
 
     settings = {
+      preview = {
+        max_width = 3840;
+        max_height = 2160;
+      };
+
       opener.swayimg = [
         {
           run = ''swayimg "$(dirname "$1")"'';
@@ -25,6 +31,11 @@ _:
     # Keep navigation on the same physical positions as the other Colemak-DH
     # configurations in this repository.
     keymap.mgr.prepend_keymap = [
+      {
+        on = [ "T" ];
+        run = "plugin toggle-pane max-preview";
+        desc = "Maximize or restore preview";
+      }
       {
         on = [ "n" ];
         run = "leave";

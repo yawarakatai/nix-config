@@ -18,6 +18,11 @@ activation. Declared keys win. Other keys, including project trust and TUI
 state, survive. Removing a declaration also requires deleting the old key
 from the local file. Start a new session to pick up changes.
 
+The interactive CLI skips automatic startup of the shared background server.
+In 0.177.4 the GCP sign-in wizard requires embedded mode, so attempting
+automatic startup can produce a warning on every launch. This setting
+leaves the sign-in wizards available.
+
 Scroll directly in chat with `Ctrl+Alt+i` / `Ctrl+Alt+e` for single rows or
 `Ctrl+Alt+y` / `Ctrl+Alt+u` for half pages in Ghostty. These send `PageUp` /
 `PageDown` to any foreground application. `Ctrl+t` toggles command details and

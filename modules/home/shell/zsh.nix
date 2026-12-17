@@ -31,10 +31,9 @@
       setopt pushd_ignore_dups
       DIRSTACKSIZE=20
 
-      # Ctrl+F: File picker (sorted exact → fuzzy fallback)
       function tv-files-widget() {
-        local selected=$(tv files-sorted --no-sort --exact)
-        [ -z "$selected" ] && selected=$(tv files)
+        local selected
+        selected=$(tv files) || return 0
         if [ -n "$selected" ]; then
           LBUFFER+="$selected"
           zle reset-prompt

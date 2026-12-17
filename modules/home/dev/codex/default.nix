@@ -14,6 +14,7 @@
       approval_policy = "on-request";
       approvals_reviewer = "auto_review";
       sandbox_mode = "workspace-write";
+      features.daemon_auto_start = false;
 
       # The composer keeps focus even when Ctrl+t shows command details.
       tui.keymap.chat = {
