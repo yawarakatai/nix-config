@@ -17,23 +17,16 @@
   '';
 
   home.file = {
-    ".personal/AGENTS.md".source = ./instructions.md;
-    ".personal/CLAUDE.md".source = ./instructions.md;
-
     # Keep store links and Git metadata local from the first scan.
     ".personal/.stignore".text = ''
       .git
       /.gitignore
-      /AGENTS.md
-      /CLAUDE.md
     '';
     ".personal/.gitignore".text = ''
       /.gitignore
       /.stignore
       /.stfolder
       /.stversions
-      /AGENTS.md
-      /CLAUDE.md
     '';
   };
 

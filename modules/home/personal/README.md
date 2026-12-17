@@ -1,18 +1,33 @@
 # Personal workspace
 
 `Mod+T` toggles Ghostty's Quick Terminal. Its first Zsh starts Codex in
-`~/.personal`. Hiding the terminal keeps the current conversation open.
-Quit Codex to use the shell in the same directory, for example to run
-`claude`. Both clients read [the same instructions](instructions.md).
-Only saved documents carry over to another device or client.
+`~/.personal`. Hiding the terminal keeps the conversation open. Quit Codex
+to use the shell in the same directory.
 
-Home Manager creates the directories and manages the instruction and ignore
-files. Write personal data directly in the workspace, outside the Nix store.
+Home Manager creates the directories and manages `.stignore` and `.gitignore`.
+Edit `~/.personal/AGENTS.md` directly. It syncs with the notes, so changing
+how assistants record and resume conversations requires no Nix rebuild.
+Only saved files carry over. Ask clients that do not load `AGENTS.md`
+automatically to read it first.
+
 The `personal` folder in [Syncthing](../../syncthing/home.nix) uses the same
 peers as `sync`. Accept the separate share on the phone to use it there.
-Changes propagate when peers connect. Check for Sync conflicts before
+Changes propagate when peers connect. Check for sync conflicts before
 editing the same note on another machine.
 
 Only [desuwa](../../../hosts/desuwa/home/default.nix) initializes Git.
 Review changes there with `git -C ~/.personal status` and commit selected
 files manually. No job snapshots notes. Syncthing propagates deletions too.
+
+## Migrating from managed instructions
+
+Older generations link `AGENTS.md` and `CLAUDE.md` into the Nix store and
+exclude them from sync. Reactivating one can move a local edit to
+`AGENTS.md.backup` and restore the old links.
+
+1. Keep a copy of the latest instructions. Activate the updated configuration
+   on the originating device and verify that both managed links are gone.
+2. If `AGENTS.md` is missing, restore it from the verified copy. If sync
+   already supplied a file, compare the two before merging any changes.
+3. Activate the updated configuration on the other devices and let Syncthing
+   deliver `AGENTS.md`. Verify it is a regular file before starting a new chat.
