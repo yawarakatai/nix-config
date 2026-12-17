@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  lib,
+  pkgs,
+  osConfig,
+  ...
+}:
 {
   programs.ghostty.settings = {
     quick-terminal-position = "right";
@@ -18,5 +23,16 @@
 
   home.activation.personalWorkspace = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
     run ${pkgs.coreutils}/bin/mkdir -p "$HOME/.personal"/{memory,journal,projects,knowledge,inbox,attachments}
+
+    # Migrate only the exact file seeded by older generations.
+    personalIgnore="$HOME/.personal/.stignore"
+    if [[ -f "$personalIgnore" && ! -L "$personalIgnore" ]] &&
+       ${pkgs.diffutils}/bin/cmp -s "$personalIgnore" <(printf '.git\n'); then
+      if [[ "${osConfig.networking.hostName}" != desuwa && ( -e "$HOME/.personal/.git" || -L "$HOME/.personal/.git" ) ]]; then
+        echo "Check existing ~/.personal/.git before enabling Git sync" >&2
+      else
+        run ${pkgs.coreutils}/bin/truncate -s 0 "$personalIgnore"
+      fi
+    fi
   '';
 }

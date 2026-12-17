@@ -38,15 +38,14 @@ exclude them from sync. Reactivating one can move a local edit to
 
 ## Sharing the existing Git history
 
-Use the existing repository on desuwa as the source. Check its Git status
-and commit history, and verify that other devices have no independent
-repository before changing any ignore rules. Pause Git writes during the
-migration. Activate the new Home Manager configuration before editing the
-local ignore files so an older configuration cannot seed the exclusion again.
+Activate the updated Home Manager configuration on desuwa first, then
+on the receiving computers. Pause Git writes until Syncthing finishes.
+Activation clears the old local `.stignore` only if it is a regular file
+containing exactly the original `.git` line. It leaves custom rules and
+symlinks alone. On receivers, an existing `.git` also blocks migration
+to avoid merging independent histories.
 
-1. Remove the `.git` rule from desuwa's `.stignore`, keeping other rules,
-   and rescan the personal folder.
-2. Remove the exclusion on each receiving device and wait for sync to finish.
-   Let Syncthing deliver the existing repository.
-3. On each computer, compare `git -C ~/.personal rev-parse HEAD` with
-   desuwa and check `git -C ~/.personal status --short`.
+Check any skipped files manually. Verify the repository on desuwa before
+removing a custom exclusion on a receiver. On each computer compare
+`git -C ~/.personal rev-parse HEAD` with desuwa and check
+`git -C ~/.personal status --short`. Never initialize a second repository.
