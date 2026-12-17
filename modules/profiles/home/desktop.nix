@@ -6,7 +6,7 @@
     ../../home/nix-config.nix
     ../../home/dev
     ../../home/dev/codex
-    ../../home/dev/pi-coding-agent.nix
+    ../../home/personal
     ../../home/dev/git-identity.nix
     ../../ssh/home.nix
     ../../github/home.nix

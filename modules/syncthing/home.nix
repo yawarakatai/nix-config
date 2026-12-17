@@ -1,4 +1,9 @@
-{ lib, osConfig, ... }:
+{
+  config,
+  lib,
+  osConfig,
+  ...
+}:
 let
   deviceList = {
     "desuwa".id = "6GXNO3M-P64TITJ-R5WU3VY-PECSWQC-RZGMW3T-L7DSBBO-JDN6UWL-EODKSAQ";
@@ -22,6 +27,10 @@ in
       devices = deviceList;
 
       folders = {
+        personal = {
+          path = "${config.home.homeDirectory}/.personal";
+          devices = peerNames;
+        };
         "sync" = {
           label = "sync";
           path = "/home/yawarakatai/sync";
