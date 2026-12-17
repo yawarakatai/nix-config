@@ -19,11 +19,18 @@
     MOZ_ENABLE_WAYLAND = "1";
   };
 
+  environment.etc."xdg/xdg-desktop-portal-termfilechooser/config".text = ''
+    [filechooser]
+    cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh
+    env=TERMCMD=ghostty --gtk-single-instance=false -e
+  '';
+
   xdg.portal = {
     enable = true;
     extraPortals = [
       pkgs.xdg-desktop-portal-gtk
       pkgs.xdg-desktop-portal-gnome
+      pkgs.xdg-desktop-portal-termfilechooser
     ];
     # The nixpkgs niri module's niri-portals.conf would replace this file for
     # Niri sessions, preferring the GNOME portal and GNOME Keyring's Secret portal.
@@ -35,6 +42,7 @@
       ];
 
       "org.freedesktop.impl.portal.Access" = "gtk";
+      "org.freedesktop.impl.portal.FileChooser" = "termfilechooser";
       "org.freedesktop.impl.portal.Notification" = "gtk";
 
       "org.freedesktop.impl.portal.ScreenCast" = "gnome";

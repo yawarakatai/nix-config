@@ -74,6 +74,7 @@
 
       settings = {
         "browser.download.useDownloadDir" = false;
+        "widget.use-xdg-desktop-portal.file-picker" = 1;
         "browser.tabs.inTitlebar" = 0;
         "browser.tabs.dragDrop.createGroup.enabled" = false;
         "zen.view.grey-out-inactive-windows" = true;

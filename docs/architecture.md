@@ -79,8 +79,9 @@ the portable shell (see [portable.md](portable.md)).
   1.22 reads `niri-portals.conf` before `portals.conf` in the same directory
   (verified in its source), which would make GNOME the default portal and
   route Secret to GNOME Keyring. Home Manager's niri `portalPackage` is null,
-  and `programs.niri.useNautilus` is off because the GTK portal is the file
-  chooser.
+  and `programs.niri.useNautilus` is off. Zen requests the FileChooser portal,
+  which opens Yazi for all portal clients. Ghostty runs a separate process
+  so the wrapper waits for the selection before reading the result.
 - Niri's own session setup owns `DISPLAY` and the session environment: it
   starts xwayland-satellite on the first free X display and imports
   `WAYLAND_DISPLAY`, `DISPLAY`, and `XDG_CURRENT_DESKTOP` into systemd and

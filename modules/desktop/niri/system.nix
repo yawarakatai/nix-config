@@ -126,7 +126,7 @@ in
   config = {
     programs.niri = {
       enable = true;
-      # FileChooser comes from the GTK portal (modules/desktop/wayland.nix), so
+      # FileChooser comes from termfilechooser (modules/desktop/wayland.nix), so
       # the GNOME portal needs no Nautilus D-Bus service.
       useNautilus = false;
     };
