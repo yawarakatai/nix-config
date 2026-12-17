@@ -3,7 +3,10 @@
 {
   environment.systemPackages = with pkgs; [
     mangohud
-    bs-manager
+    # 1.6.0 starts extracting maps on HTTP end, before the ZIP has finished writing.
+    (bs-manager.overrideAttrs (old: {
+      patches = (old.patches or [ ]) ++ [ ./bs-manager-download.patch ];
+    }))
   ];
 
   programs = {

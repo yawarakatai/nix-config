@@ -1,0 +1,18 @@
+--- a/src/main/services/request.service.ts
++++ b/src/main/services/request.service.ts
+@@ -425,2 +425,5 @@
+-                    pipeline(stream, file).catch(err => {
++                    pipeline(stream, file).then(() => {
++                        subscriber.next(progress);
++                        subscriber.complete();
++                    }).catch(err => {
+                         file?.destroy();
+@@ -443,8 +446,2 @@
+                 });
+-
+-                stream.on('end', () => {
+-                    file?.end();
+-                    subscriber.next(progress);
+-                    subscriber.complete();
+-                });
+             };
