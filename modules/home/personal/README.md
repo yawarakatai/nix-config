@@ -1,8 +1,9 @@
 # Personal workspace
 
 `Mod+T` toggles Ghostty's Quick Terminal. Its first Zsh starts Codex in
-`~/.personal`. Hiding the terminal keeps the conversation open. Quit Codex
-to use the shell in the same directory.
+`~/.personal` with GPT-6.2 Sol at low reasoning effort. These flags apply
+only to this launcher. Hiding the terminal keeps the conversation open.
+Quit Codex to use the shell in the same directory.
 
 Home Manager creates the directories and seeds a missing `.stignore` with
 `.git` before desuwa initializes Git. Syncthing keeps this file local.

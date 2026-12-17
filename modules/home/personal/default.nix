@@ -11,7 +11,7 @@
       # Nested shells must not launch another client.
       unset GHOSTTY_QUICK_TERMINAL
       if builtin cd -- "$HOME/.personal"; then
-        codex
+        codex -m gpt-6.2-sol -c model_reasoning_effort=low
       fi
     fi
   '';
