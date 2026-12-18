@@ -8,7 +8,7 @@ aggregate features.
 
 ```text
 flake.nix
-.github/workflows/         # CI: flake check and a dayo build; the weekly flake.lock update
+.github/workflows/         # CI: flake check and a dayo build
 hosts/<host>/
   default.nix              # import glue only
   hardware.nix             # hardware modules and device quirks
@@ -114,6 +114,8 @@ the portable shell (see [portable.md](portable.md)).
 
 ## Flake inputs
 
+- Run `nix flake update` manually and deploy updates to each host. Weekly
+  update PRs duplicated manual updates and could fall behind `main`.
 - `flake.lock` pins the inputs. tack, a replacement for it, was evaluated in
   November 2026 and not adopted: its own resolver would evaluate every host
   while the tool is six months old and on its second major version, and
@@ -167,7 +169,7 @@ the portable shell (see [portable.md](portable.md)).
 | Keep a host's Syncthing device ID across reinstalls      | `modules/syncthing/identity.nix` (see security.md)       |
 | Evaluated host and `flake.lock` invariants (nix-unit)    | `modules/flake/tests.nix`                                |
 | Checks that build or boot something, such as VM tests    | `modules/flake/checks.nix`                               |
-| CI jobs and the weekly `flake.lock` update pull request  | `.github/workflows/`                                     |
+| CI jobs and triggers                                    | `.github/workflows/check.yml`                            |
 
 The checkout lives at `~/.config/nix-config`, where `nh` expects it. zsh
 names it `~nix` (`cd ~nix`, or just `~nix` with `auto_cd`) instead of a
