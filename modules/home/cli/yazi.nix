@@ -22,7 +22,7 @@
 
       opener.swayimg = [
         {
-          run = ''swayimg "$(dirname "$1")"'';
+          run = ''swayimg -e 'swayimg.imagelist.adjacent = true' "$1"'';
           orphan = true;
           for = "unix";
         }
