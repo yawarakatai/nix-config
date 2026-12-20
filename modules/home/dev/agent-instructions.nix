@@ -20,6 +20,13 @@
   - When asked whether something is worthwhile or how it would go, answer with a recommendation and its trade-offs; implement only once the user decides.
   - When it is unclear which option is right or how something behaves, run a small experiment and decide from the result instead of guessing. What only the user can decide (preference, scope, risk) still goes to the user.
 
+  ## Task scope and completion
+
+  - Before acting, identify the requested deliverable and what counts as done. When multiple projects or deliverables are in play, state the scope in one sentence. Work autonomously within it.
+  - By default, “採用”, “確定”, and “本番反映” mean finalizing the current deliverable and its standard outputs.
+  - Prior references, temporary uses, and related projects do not expand the task. Test or modify another project only when explicitly requested or technically necessary to complete or verify the requested work.
+  - Once the deliverable and its required checks are complete, finish the task. If an optional check exposes an unrelated issue, mention it separately when useful. Do not delay completion to investigate or fix it.
+
   ## Code
 
   - Fix the cause, not the symptom: when a problem comes from the structure, change the structure instead of adding a workaround, even if the diff is larger. If that reaches well beyond the task, propose it first.
