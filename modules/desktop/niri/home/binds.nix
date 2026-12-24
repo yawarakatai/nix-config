@@ -83,16 +83,6 @@ in
         "ghostty"
         "+toggle-quick-terminal"
       ];
-      # Preset 1 gives processes the full width alongside a CPU summary.
-      "Ctrl+Shift+Escape".spawn = [
-        "ghostty"
-        "--gtk-single-instance=false"
-        "--class=local.btop"
-        "-e"
-        "btop"
-        "--preset"
-        "1"
-      ];
       "Mod+B".spawn = [ "zen-beta" ];
 
       # --- Screenshot ---

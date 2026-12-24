@@ -10,17 +10,6 @@ let
 in
 {
   wayland.windowManager.niri.settings._children = [
-    (rule [ { title = "^Picture-in-Picture$"; } ] {
-      open-floating = true;
-      default-column-width.proportion = 0.25;
-    })
-
-    (rule [ { app-id = "^local\\.btop$"; } ] {
-      open-floating = true;
-      default-column-width.proportion = 0.8;
-      default-window-height.proportion = 0.8;
-    })
-
     # Steam emulates some menus inside its Xwayland surface. Clipping the
     # surface to rounded geometry makes those menus disappear or lose input.
     (rule [ { app-id = "^steam$"; } ] {

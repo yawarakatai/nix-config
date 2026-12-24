@@ -71,17 +71,8 @@ to its language server while the editor is running.
 
 ## Window rules
 
-Let Niri place ordinary windows and dialogs. Keep floating rules for
-picture-in-picture and the dedicated btop window. The Steam and VRR rules
-address rendering issues independently of window placement.
-
-## Desktop task monitor
-
-Ctrl+Shift+Escape opens btop in a separate floating Ghostty window. Its
-`local.btop` app ID keeps the Niri rule specific to that window. Preset 1
-shows CPU and processes. Run `btop` directly for the full dashboard.
-Stylix supplies the colors. Home Manager owns the settings, so changes
-made inside btop last only for the session.
+Niri handles window placement. The remaining rules address Steam menu
+rendering and enable on-demand VRR for Steam games and mpv.
 
 ## Ownership
 
