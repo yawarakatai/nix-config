@@ -176,7 +176,7 @@ rendering and enable on-demand VRR for Steam games and mpv.
 | Desktop login shell, device groups, and nh checkout path | `modules/desktop/user.nix`                               |
 | User-facing shell settings                               | `modules/home/shell/`                                    |
 | Desktop checkout of this repo and its `~nix` shortcut    | `modules/home/nix-config.nix`                            |
-| Global instructions for Codex                            | `modules/home/dev/agent-instructions.nix`                |
+| Global instructions for Codex and OpenCode               | `modules/home/dev/agent-instructions.nix`                |
 | Personal workspace and Quick Terminal                    | [`modules/home/personal/`](../modules/home/personal/)   |
 | Desktop kernel and quiet boot (`dayo` keeps defaults)    | `modules/desktop/boot.nix`                               |
 | Input method: fcitx5 with karukan                        | `modules/core/i18n.nix`, `modules/input/karukan/`        |
