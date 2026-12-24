@@ -18,6 +18,12 @@ in
       default-column-width.proportion = 0.25;
     })
 
+    (rule [ { app-id = "^local\\.btop$"; } ] {
+      open-floating = true;
+      default-column-width.proportion = 0.8;
+      default-window-height.proportion = 0.8;
+    })
+
     # Nautilus opens centered by default when floating.
     (rule [ { app-id = "^org\\.gnome\\.Nautilus$"; } ] {
       open-floating = true;

@@ -91,7 +91,7 @@ Limits:
 - Claude Code's global instructions, MCP servers, and LSP servers live under
   `~/.claude`; only the binary is included, because relocating that directory
   with `CLAUDE_CONFIG_DIR` would also move the login.
-- `bat` and `bottom` run with their defaults, as they have no rendered
+- `bat` and `btop` run with their defaults, as they have no rendered
   configuration.
 
 Verified on desuwa with an empty `HOME` and `env -i`: every tool resolves from

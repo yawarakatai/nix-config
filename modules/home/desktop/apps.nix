@@ -12,6 +12,12 @@
     wl-clipboard
   ];
 
+  programs.btop.settings = {
+    proc_sorting = "cpu direct";
+    update_ms = 1000;
+    save_config_on_exit = false;
+  };
+
   programs.mpv = {
     enable = true;
     # Pause on the last frame instead of closing the file, so it can still be

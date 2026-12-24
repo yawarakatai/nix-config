@@ -6,7 +6,7 @@
   ];
 
   programs.bat.enable = true;
-  programs.bottom.enable = true;
+  programs.btop.enable = true;
 
   home.packages = with pkgs; [
     ripgrep

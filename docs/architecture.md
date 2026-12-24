@@ -51,6 +51,14 @@ Home Manager profiles: `default.nix` holds shared basics, `desktop.nix` adds
 desktop, development, and SSH features, and `portable.nix` lists the tools of
 the portable shell (see [portable.md](portable.md)).
 
+## Desktop task monitor
+
+Ctrl+Shift+Escape opens btop in a separate floating Ghostty window. Its
+`local.btop` app ID keeps the Niri rule specific to that window. Preset 1
+shows CPU and processes. Run `btop` directly for the full dashboard.
+Stylix supplies the colors. Home Manager owns the settings, so changes
+made inside btop last only for the session.
+
 ## Ownership
 
 - Noctalia owns wallpaper, including its JSON state. Stylix owns colors, fonts,
