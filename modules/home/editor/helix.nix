@@ -3,16 +3,13 @@
 {
   stylix.targets.helix.enable = false;
 
-  # Install language servers and tools needed by Helix
+  # Project dev shells provide language-specific tools such as Ruff and gdformat.
   home.packages = with pkgs; [
-    # === LSP Servers ===
-    taplo # TOML LSP and formatter
-    yaml-language-server # YAML LSP
-    marksman # Markdown LSP
-    vscode-json-languageserver # JSON LSP
-
-    # === Formatters ===
-    prettier # Markdown (and general) formatter
+    taplo
+    yaml-language-server
+    marksman
+    vscode-json-languageserver
+    prettier
   ];
 
   programs.helix = {
@@ -110,22 +107,7 @@
         };
       };
 
-      # =============================================
-      #  Colemak DH keybindings
-      #
-      #  Movement (neio):
-      #    n = left    e = down    i = up    o = right
-      #
-      #  Displaced keys relocated:
-      #    n (next match)   -> k
-      #    e (word end)     -> j
-      #    i (insert)       -> l
-      #    o (open below)   -> h
-      #    N (prev match)   -> K
-      #    E (word end back) -> J  (move_prev_word_end)
-      #    I (insert at bol) -> L
-      #    O (open above)   -> H
-      # =============================================
+      # Colemak-DH puts left, down, up and right on n, e, i and o.
       keys = {
         normal = {
           # --- Movement (neio) ---
@@ -207,7 +189,6 @@
       };
     };
 
-    # Language-specific configurations
     languages = {
       language = [
         {
@@ -239,10 +220,6 @@
             ];
           };
           auto-format = true;
-        }
-        {
-          name = "json";
-          language-servers = [ "vscode-json-language-server" ];
         }
         {
           name = "yaml";
@@ -290,12 +267,7 @@
         }
       ];
 
-      # Language server configurations
       language-server = {
-        nixd = {
-          command = "nixd";
-        };
-
         clangd = {
           args = [
             "--background-index"

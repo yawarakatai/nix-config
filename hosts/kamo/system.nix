@@ -57,13 +57,8 @@ in
 
   environment.systemPackages = with pkgs; [
     wvkbd
-    wlr-randr
-    brightnessctl
-    playerctl
     powertop
     lm_sensors
-    usbutils
-    pciutils
   ];
 
   my = {

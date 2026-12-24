@@ -1,6 +1,5 @@
 {
-  # The fingerprint reader is too unreliable to use, so
-  # modules/laptop/fingerprint.nix is not imported.
+  # The fingerprint reader is too unreliable for authentication.
 
   # Audio and Bluetooth are unused on this host.
   disabledModules = [

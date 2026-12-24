@@ -10,9 +10,6 @@ let
 in
 {
   wayland.windowManager.niri.settings._children = [
-    (rule [ { title = "^(Open|Save|Choose|Library).*"; } ] { open-floating = true; })
-
-    # PIP window
     (rule [ { title = "^Picture-in-Picture$"; } ] {
       open-floating = true;
       default-column-width.proportion = 0.25;
@@ -24,28 +21,6 @@ in
       default-window-height.proportion = 0.8;
     })
 
-    # Fcitx5 Config
-    (rule [ { app-id = "org.fcitx.fcitx5-config-qt"; } ] { open-floating = true; })
-
-    # KiCad
-    (rule [ { app-id = "kicad"; } ] { open-floating = true; })
-
-    (rule [
-      {
-        app-id = "kicad";
-        title = ".*(KiCad|Schematic Editor|PCB Editor).*";
-      }
-    ] { open-floating = false; })
-
-    # Davinci Resolve
-    (rule [
-      { title = "Project Manager"; }
-      { app-id = "resolve"; }
-    ] { open-floating = true; })
-
-    # Bevy game window
-    (rule [ { app-id = "bevy-game"; } ] { open-floating = true; })
-
     # Steam emulates some menus inside its Xwayland surface. Clipping the
     # surface to rounded geometry makes those menus disappear or lose input.
     (rule [ { app-id = "^steam$"; } ] {
@@ -53,11 +28,10 @@ in
       clip-to-geometry = false;
     })
 
-    # Enable VRR for games and video players (fixes Chromium 60fps bug)
+    # Limit on-demand VRR to games and mpv to avoid desktop frame pacing issues.
     (rule [
       { app-id = "^steam_app_.*"; } # Steam games
       { app-id = "^mpv$"; } # MPV video player
-      { app-id = "^vlc$"; } # VLC video player
     ] { variable-refresh-rate = true; })
   ];
 }

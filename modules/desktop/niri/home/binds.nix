@@ -55,9 +55,6 @@ in
       "Mod+Shift+O".move-column-right = { };
       "Mod+Shift+E".move-window-down = { };
       "Mod+Shift+I".move-window-up = { };
-      "Mod+Comma".swap-window-left = { };
-      "Mod+Period".swap-window-right = { };
-      "Mod+F".toggle-window-floating = { };
 
       # --- Workspaces ---
       # Workspaces are dynamic: declaring named ones would keep them when emptied
@@ -68,11 +65,6 @@ in
       "Mod+3".focus-workspace = 3;
       "Mod+4".focus-workspace = 4;
       "Mod+5".focus-workspace = 5;
-      "Mod+Shift+1".move-window-to-workspace = 1;
-      "Mod+Shift+2".move-window-to-workspace = 2;
-      "Mod+Shift+3".move-window-to-workspace = 3;
-      "Mod+Shift+4".move-window-to-workspace = 4;
-      "Mod+Shift+5".move-window-to-workspace = 5;
 
       # Workspace navigation: u/y (below neio row, easy reach)
       "Mod+U".focus-workspace-down = { };
@@ -86,7 +78,6 @@ in
 
       # --- Applications ---
       "Mod+Space".spawn = sh "noctalia msg panel-toggle launcher";
-      "Mod+D".spawn = sh "noctalia msg panel-toggle control-center";
       "Mod+Return".spawn = sh "exec ghostty +new-window --working-directory=\"$HOME\"";
       "Mod+T".spawn = [
         "ghostty"
@@ -103,12 +94,6 @@ in
         "1"
       ];
       "Mod+B".spawn = [ "zen-beta" ];
-      "Mod+H".spawn = [
-        "ghostty"
-        "--gtk-single-instance=false"
-        "-e"
-        "yazi"
-      ];
 
       # --- Screenshot ---
       "Mod+S".screenshot = { };

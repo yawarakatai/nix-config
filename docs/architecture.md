@@ -52,15 +52,28 @@ desktop, development, and SSH features.
 
 ## File management
 
-Mod+H opens Yazi in a new Ghostty window. Use `ouch` for everyday archives
-or `, unar archive.zip` for legacy filename encodings. Godot projects supply
-the editor through their dev shell. Helix can still connect to its language
-server while the editor is running.
+Use `ouch` for everyday archives or `, unar archive.zip` for legacy filename
+encodings.
 
 Ctrl+F opens Yazi and inserts each selected path as a shell-quoted argument
 at the cursor. Use it between arguments, outside quotes. Cancel to leave the
 line unchanged. Use `yy` to browse and change directories. Ctrl+R uses Zsh
 history search.
+
+## Editor tools
+
+The desktop profile imports the Nix tools through `home/dev`. Helix uses
+those tools and the shared Markdown, JSON, YAML and TOML tools. Launch
+`hx` in the project dev shell for project-specific tools such as Pyright,
+Ruff, gdformat, clangd or Vu. JSON uses Helix's built-in server selection.
+Godot projects supply the editor through their dev shell. Helix can connect
+to its language server while the editor is running.
+
+## Window rules
+
+Let Niri place ordinary windows and dialogs. Keep floating rules for
+picture-in-picture and the dedicated btop window. The Steam and VRR rules
+address rendering issues independently of window placement.
 
 ## Desktop task monitor
 

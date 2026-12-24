@@ -9,7 +9,6 @@ let
   mkHost =
     hostname: profileModule:
     {
-      extraModules ? [ ],
       system ? "x86_64-linux",
       username ? "yawarakatai",
     }:
@@ -43,8 +42,7 @@ let
           };
         })
       ]
-      ++ [ profileModule ]
-      ++ extraModules;
+      ++ [ profileModule ];
     };
 
 in
