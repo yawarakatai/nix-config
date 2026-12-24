@@ -27,22 +27,25 @@
   xdg = {
     enable = true;
 
-    userDirs = {
-      enable = true;
-      createDirectories = false;
+    # Keep application-created files out of the home directory's top level.
+    userDirs =
+      let
+        root = "${config.xdg.dataHome}/xdg";
+      in
+      {
+        enable = true;
+        createDirectories = true;
+        setSessionVariables = true;
 
-      # Explicitly set to maintain current behavior (changed in HM 26.05)
-      setSessionVariables = true;
-
-      # Point all directories to home to prevent creation of unwanted directories
-      desktop = "${config.home.homeDirectory}";
-      documents = "${config.home.homeDirectory}";
-      download = "${config.home.homeDirectory}"; # Downloads go directly to home
-      music = "${config.home.homeDirectory}";
-      pictures = "${config.home.homeDirectory}";
-      videos = "${config.home.homeDirectory}";
-      templates = "${config.home.homeDirectory}";
-      publicShare = "${config.home.homeDirectory}";
-    };
+        desktop = "${root}/desktop";
+        documents = "${root}/documents";
+        download = "${root}/downloads";
+        music = "${root}/music";
+        pictures = "${root}/pictures";
+        projects = "${root}/projects";
+        publicShare = "${root}/public";
+        templates = "${root}/templates";
+        videos = "${root}/videos";
+      };
   };
 }

@@ -52,6 +52,13 @@ desktop, development, and SSH features.
 
 ## File management
 
+The shared Home Manager profile (`modules/profiles/home/default.nix`) creates
+XDG user directories under `~/.local/share/xdg/` to keep application defaults
+out of the top level of the home directory. Activation leaves existing files
+in place. Start a new session to pick up the exported paths and check them
+with `xdg-user-dir DOCUMENTS` and `xdg-user-dir DOWNLOAD`. Zen still prompts
+for a save location through Yazi. Check `downloads/` for unattended saves.
+
 Use `ouch` for everyday archives or `, unar archive.zip` for legacy filename
 encodings.
 
