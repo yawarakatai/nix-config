@@ -1,6 +1,8 @@
 { pkgs, ... }:
 
 {
+  programs.zsh.initContent = builtins.readFile ./yazi-picker.zsh;
+
   programs.yazi = {
     enable = true;
     enableZshIntegration = true;

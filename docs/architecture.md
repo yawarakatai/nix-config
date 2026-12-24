@@ -19,7 +19,7 @@ hosts/<host>/
   home/default.nix         # Home Manager host-only additions; a host without it gets no Home Manager
   README.md                # optional operational notes
 modules/
-  flake/                   # flake-parts entry modules: hosts, portable shell, checks, nix-unit tests, dev shell, packages (install-host, diff-config)
+  flake/                   # flake-parts entry modules: hosts, checks, nix-unit tests, dev shell, packages (install-host, diff-config)
   profiles/                # aggregators only (system/, home/)
   core/                    # boot, Nix, users, locale, and networking for every host
   desktop/                 # Wayland desktop (Niri, Noctalia, greetd), desktop kernel and boot, login shell and groups
@@ -48,8 +48,14 @@ Until December 2026 `dayo` combined `minimal` with `secret`, which already
 included everything in `minimal` but `locale.nix`.
 
 Home Manager profiles: `default.nix` holds shared basics, `desktop.nix` adds
-desktop, development, and SSH features, and `portable.nix` lists the tools of
-the portable shell (see [portable.md](portable.md)).
+desktop, development, and SSH features.
+
+## File selection in Zsh
+
+Ctrl+F opens Yazi and inserts each selected path as a shell-quoted argument
+at the cursor. Use it between arguments, outside quotes. Cancel to leave the
+line unchanged. Use `yy` to browse and change directories. Ctrl+R uses Zsh
+history search.
 
 ## Desktop task monitor
 
@@ -161,12 +167,10 @@ made inside btop last only for the session.
 | Desktop login shell, device groups, and nh checkout path | `modules/desktop/user.nix`                               |
 | User-facing shell settings                               | `modules/home/shell/`                                    |
 | Desktop checkout of this repo and its `~nix` shortcut    | `modules/home/nix-config.nix`                            |
-| Global instructions for Claude Code and Codex            | `modules/home/dev/agent-instructions.nix`                |
+| Global instructions for Codex                            | `modules/home/dev/agent-instructions.nix`                |
 | Personal workspace and Quick Terminal                    | [`modules/home/personal/`](../modules/home/personal/)   |
 | Desktop kernel and quiet boot (`dayo` keeps defaults)    | `modules/desktop/boot.nix`                               |
 | Input method: fcitx5 with karukan                        | `modules/core/i18n.nix`, `modules/input/karukan/`        |
-| Portable shell tools                                     | `modules/profiles/home/portable.nix`                     |
-| How the portable shell finds their configuration         | `modules/flake/portable.nix`                             |
 | `desuwa`'s headless Remote Play host                     | `modules/gaming/headless-host.nix`                       |
 | Niri settings shared by the desktops                     | `modules/desktop/niri/home/`                             |
 | `kamo` gaming and session integration                    | `modules/gaming/jovian.nix`                              |

@@ -51,7 +51,7 @@ in
           yubikey
           // {
             hostKeyAlias = host;
-            # The hosts' account (modules/flake/nixos.nix); the local user differs in the portable shell.
+            # The hosts' account (modules/flake/nixos.nix).
             user = "yawarakatai";
           }
           # dayo is the router, so its LAN address is fixed. The desktops are reached by

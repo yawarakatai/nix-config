@@ -16,7 +16,6 @@ Personal NixOS and Home Manager configuration, built with flake-parts.
 - [Architecture](docs/architecture.md): layout, profiles, ownership, and where to edit
 - [Installing a host](docs/install.md)
 - [Security](docs/security.md): YubiKeys, secrets, SSH, and exposure
-- [Portable shell](docs/portable.md): everyday tools on Linux without installing anything
 - Host operations: [dayo](hosts/dayo/README.md), [desuwa](hosts/desuwa/README.md),
   [kamo](hosts/kamo/README.md)
 

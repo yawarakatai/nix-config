@@ -1,7 +1,6 @@
 { pkgs, ... }:
 {
   imports = [
-    ./television.nix
     ./yazi.nix
   ];
 
@@ -12,7 +11,6 @@
     ripgrep
     fd
     eza
-    television
 
     duf
     dust

@@ -26,6 +26,30 @@
             '';
       }
       // lib.optionalAttrs (system == "x86_64-linux") {
+        yazi-picker = pkgs.runCommand "yazi-picker" { } ''
+          ${pkgs.zsh}/bin/zsh -ef <<'ZSH'
+          source ${../home/cli/yazi-picker.zsh}
+          # Exercise the widget without an interactive terminal.
+          zle() { :; }
+          yazi() {
+            print -rl -- "''${selection[@]}" > "''${1#--chooser-file=}"
+          }
+
+          selection=('a b.md' '日本語 $name*.txt' "file's")
+          LBUFFER='hx '
+          yazi-files-widget
+          args=("''${(@Q)''${(z)LBUFFER}}")
+          [[ $#args == 4 && $args[1] == hx && $args[2] == $selection[1] &&
+             $args[3] == $selection[2] && $args[4] == $selection[3] ]]
+
+          yazi() { :; }
+          before=$LBUFFER
+          yazi-files-widget
+          [[ $LBUFFER == "$before" ]]
+          ZSH
+          touch "$out"
+        '';
+
         # Reads a built file, so it cannot be a nix-unit test.
         kamo-gamescope-internal-panel = pkgs.runCommand "kamo-gamescope-internal-panel" { } ''
           ${pkgs.gnugrep}/bin/grep -F -- "-O eDP-1,'*'" \

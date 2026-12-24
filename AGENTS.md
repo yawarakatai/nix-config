@@ -34,7 +34,7 @@ Choose checks based on the change. Passing the applicable lightweight checks is 
 
 - For documentation and agent instructions, review the diff and run `git diff --check`.
 - For small Nix edits, check syntax and formatting on the changed files.
-- For behavior changes, also evaluate the affected settings and run focused tests. For portable shell changes, check the affected tools as described in [docs/portable.md](docs/portable.md).
+- For behavior changes, also evaluate the affected settings and run focused tests.
 - For refactors, compare the affected outputs with the base revision. Verify that only intended differences remain.
 - Reserve full checks, system builds and expensive comparisons (including `nix flake check --all-systems`, `nh os build` and the full `diff-config` run) for explicit user requests.
 - Run heavy jobs one at a time. On nanodesu, use `--max-jobs 1 --cores 1` for Nix builds unless the user requests different limits.
@@ -47,5 +47,5 @@ Document lasting architecture, ownership, edit locations, and workflows, along w
 - `README.md`: overview, hosts, and an index only.
 - `docs/architecture.md`: layout, profiles, ownership, where to edit.
 - `docs/security.md`: update it when changing secrets, SSH, YubiKey use, or `dayo`'s exposure.
-- `docs/install.md`: host installation; `docs/portable.md`: the portable shell.
+- `docs/install.md`: host installation.
 - `hosts/<host>/README.md`: that host's operations; module-local notes next to the module (for example `modules/theme/README.md`).

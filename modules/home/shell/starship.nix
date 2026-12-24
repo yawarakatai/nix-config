@@ -72,7 +72,7 @@ _:
         disabled = false;
         symbol = "󰌪 ";
         style = "bold green";
-        format = "[$symbol]($style) ";
+        format = "[$symbol$allowed]($style) ";
 
         allowed_msg = "";
         not_allowed_msg = " (not allowed)";

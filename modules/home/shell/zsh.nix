@@ -30,53 +30,6 @@
       setopt auto_pushd
       setopt pushd_ignore_dups
       DIRSTACKSIZE=20
-
-      function tv-files-widget() {
-        local selected
-        selected=$(tv files) || return 0
-        if [ -n "$selected" ]; then
-          LBUFFER+="$selected"
-          zle reset-prompt
-        fi
-      }
-      zle -N tv-files-widget
-      bindkey '^F' tv-files-widget
-
-      # Ctrl+T: Directory picker (sorted exact)
-      function tv-dirs-widget() {
-        local selected=$(tv dirs-sorted --no-sort --exact)
-        if [ -n "$selected" ]; then
-          cd "$selected"
-          zle reset-prompt
-        fi
-      }
-      zle -N tv-dirs-widget
-      bindkey '^T' tv-dirs-widget
-
-      # Ctrl+P: Fuzzy process search (ps → PID to buffer)
-      function tv-procs-widget() {
-        local selected=$(ps aux | tv --exact)
-        if [ -n "$selected" ]; then
-          local pid=$(echo "$selected" | awk '{print $2}')
-          LBUFFER+="$pid"
-          zle reset-prompt
-        fi
-      }
-      zle -N tv-procs-widget
-      bindkey '^P' tv-procs-widget
-
-      # Ctrl+R: Fuzzy history search
-      function tv-history-widget() {
-        local selected=$(fc -lr 1 \
-          | sed 's/^[[:space:]]*[0-9]*[[:space:]]*//' \
-          | tv --exact)
-        if [ -n "$selected" ]; then
-          LBUFFER+="$selected"
-          zle reset-prompt
-        fi
-      }
-      zle -N tv-history-widget
-      bindkey '^R' tv-history-widget
     '';
   };
 }
