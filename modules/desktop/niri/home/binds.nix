@@ -103,7 +103,12 @@ in
         "1"
       ];
       "Mod+B".spawn = [ "zen-beta" ];
-      "Mod+H".spawn = [ "nautilus" ];
+      "Mod+H".spawn = [
+        "ghostty"
+        "--gtk-single-instance=false"
+        "-e"
+        "yazi"
+      ];
 
       # --- Screenshot ---
       "Mod+S".screenshot = { };

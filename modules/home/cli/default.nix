@@ -11,13 +11,7 @@
     ripgrep
     fd
     eza
-
-    duf
-    dust
-
     ouch
-
-    tokei
     fastfetch
   ];
 }

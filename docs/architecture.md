@@ -50,7 +50,12 @@ included everything in `minimal` but `locale.nix`.
 Home Manager profiles: `default.nix` holds shared basics, `desktop.nix` adds
 desktop, development, and SSH features.
 
-## File selection in Zsh
+## File management
+
+Mod+H opens Yazi in a new Ghostty window. Use `ouch` for everyday archives
+or `, unar archive.zip` for legacy filename encodings. Godot projects supply
+the editor through their dev shell. Helix can still connect to its language
+server while the editor is running.
 
 Ctrl+F opens Yazi and inserts each selected path as a shell-quoted argument
 at the cursor. Use it between arguments, outside quotes. Cancel to leave the

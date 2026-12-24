@@ -24,13 +24,6 @@ in
       default-window-height.proportion = 0.8;
     })
 
-    # Nautilus opens centered by default when floating.
-    (rule [ { app-id = "^org\\.gnome\\.Nautilus$"; } ] {
-      open-floating = true;
-      default-column-width.proportion = 0.5;
-      default-window-height.proportion = 0.5;
-    })
-
     # Fcitx5 Config
     (rule [ { app-id = "org.fcitx.fcitx5-config-qt"; } ] { open-floating = true; })
 
@@ -43,10 +36,6 @@ in
         title = ".*(KiCad|Schematic Editor|PCB Editor).*";
       }
     ] { open-floating = false; })
-
-    # Godot's Project Manager under Wayland (modules/home/creative/godot.nix);
-    # its X11 app-id and initial title are both just "Godot".
-    (rule [ { app-id = "^org\\.godotengine\\.ProjectManager$"; } ] { open-floating = true; })
 
     # Davinci Resolve
     (rule [
