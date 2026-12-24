@@ -123,9 +123,31 @@ Devicetree and interface-name changes take effect only at boot: deploy them
 with `nixos-rebuild boot` instead of `switch`, then reboot with a console
 attached.
 
-Reinstalling formats every disk in the layout, including the backup disk.
-
 ## Backups
+
+Only the BC711 belongs in `storage/disko.nix`. Older revisions also erase
+the SN770. Before reinstalling, check the revision being installed with
+`nix eval --json .#nixosConfigurations.dayo.config.disko.devices.disk --apply 'd: builtins.mapAttrs (_: v: v.device) d'`.
+Expect only `main` pointing at the BC711.
+
+Before activating a change to `storage/default.nix`, compare these on dayo:
+
+```sh
+readlink -e /dev/disk/by-id/nvme-WD_BLACK_SN770_1TB_22134E800783-part1
+findmnt -no SOURCE,FSTYPE,OPTIONS --mountpoint /srv/backup
+lsblk -o NAME,MODEL,SIZE,FSTYPE,MOUNTPOINTS
+```
+
+Both paths must resolve to the same ext4 partition. Stop on a mismatch.
+Recheck the mount after activation. If it is missing, keep routing and
+repair the mount before attempting any repository maintenance.
+
+Only for a **new, empty replacement disk**, verify its model, serial and
+size against the physical drive. Create a GPT with one full-size Linux
+filesystem partition and format that partition with `mkfs.ext4 -L backup -m 0`.
+Update the by-id partition path and its test, then activate and check
+the mount before initializing repositories. Keep the old disk until a
+restore from the new one succeeds.
 
 Each client has a borg repository under `/srv/backup` on the SN770, limited by
 a quota in `system.nix`. The disk mounts with `nofail`, and the monthly

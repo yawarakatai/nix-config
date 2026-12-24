@@ -3,6 +3,7 @@ _:
 {
   imports = [
     ./storage/disko.nix
+    ./storage
     ./generated/hardware-configuration.nix
     ./hardware.nix
     ./system.nix

@@ -438,6 +438,36 @@ in
           };
         };
 
+        "test reinstall targets only the BC711" = {
+          expr = lib.mapAttrs (_: disk: disk.device) config.disko.devices.disk;
+          expected.main = "/dev/disk/by-id/nvme-BC711_NVMe_SK_hynix_256GB____CDA3N81581070463W";
+        };
+
+        "test runtime backup mount uses the dedicated SN770 partition" = {
+          expr =
+            let
+              mount = config.fileSystems."/srv/backup";
+            in
+            {
+              inherit (mount) device fsType;
+              options = lib.sort builtins.lessThan mount.options;
+              check = config.systemd.services.borgbackup-check.unitConfig.RequiresMountsFor;
+            };
+          expected = {
+            device = "/dev/disk/by-id/nvme-WD_BLACK_SN770_1TB_22134E800783-part1";
+            fsType = "ext4";
+            options = [
+              "noatime"
+              "nodev"
+              "noexec"
+              "nofail"
+              "nosuid"
+              "x-systemd.device-timeout=10s"
+            ];
+            check = "/srv/backup";
+          };
+        };
+
         "test boots without the backup disk and never backs up onto its root disk" = {
           expr = {
             nofail = lib.elem "nofail" config.fileSystems."/srv/backup".options;

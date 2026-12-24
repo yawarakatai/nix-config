@@ -54,7 +54,11 @@ only needs its entry under `hosts`.
 
 ## Disk layouts
 
-Each host owns its whole layout in `storage/disko.nix`, without shared disko
+Each host owns its install layout in `storage/disko.nix`, without shared disko
 helpers, so a destructive layout is readable in one place. Simple single-boot
 machines use ext4 unless they need Btrfs features such as snapshots,
 send/receive, or compression.
+
+On [dayo](../hosts/dayo/README.md#backups), only the BC711 belongs to
+the install layout. The SN770 is mounted separately at runtime. Use a
+revision with this separation when reinstalling, including during recovery.
