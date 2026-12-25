@@ -6,7 +6,10 @@
   # Include the driver runpath so btop can load NVML.
   programs.btop.package = pkgs.btop-cuda;
 
-  home.packages = [ pkgs.orca-slicer ];
+  home.packages = [
+    pkgs.lutris
+    pkgs.orca-slicer
+  ];
 
   imports = [
     ../../../modules/profiles/home/desktop.nix
