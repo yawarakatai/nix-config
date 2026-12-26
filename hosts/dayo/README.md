@@ -154,6 +154,4 @@ a quota in `system.nix`. The disk mounts with `nofail`, and the monthly
 `borgbackup-check` verifies the repositories. Pruning frees space only after
 `borg compact` runs on `dayo`.
 
-`modules/services/backup-client.nix` backs up `/home` daily but is not imported
-yet. To enable it, import it in `modules/profiles/system/desktop.nix`, then run
-`agenix generate` and `agenix rekey`.
+See [client setup and recovery](../../docs/backup.md) for desuwa.
