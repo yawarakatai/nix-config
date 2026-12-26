@@ -29,8 +29,12 @@ before pruning. Changes apply at the next run without a rebuild.
 
 ## Run and check
 
-The daily timer catches up after downtime. Successful backups trigger
-retention of 7 daily, 4 weekly and 6 monthly archives. See
+The timer runs every three hours starting at midnight, local time. If the
+machine was off, it catches up once at startup. A failed attempt waits for
+the next scheduled run unless you start it manually. During a desktop session
+Noctalia displays a failure notification. Check the journal for failures
+before login. Borg keeps all archives from the last 24 hours, then 7 daily,
+4 weekly and 6 monthly archives. See
 [append-only storage](security.md#dayo) before reclaiming space.
 
 ```sh
@@ -43,7 +47,41 @@ sudo journalctl -u borgbackup-job-dayo.service -n 40
 Check for a successful exit and a new archive. An inactive service is normal
 after completion. A failed job needs investigation even if an archive exists.
 
-## Browse and restore without overwriting originals
+## Browse with Yazi
+
+Use a normal terminal on desuwa. The parent directory is private to root
+and your account. Only root mounts the encrypted repository. FUSE needs
+`allow_other` so your normal Yazi process can read it through that parent.
+Leave the system-wide FUSE settings unchanged.
+
+```sh
+view=$(sudo mktemp -d /run/borg-view.XXXXXXXX) &&
+sudo setfacl -m "u:$(id -un):rx" "$view" &&
+sudo mkdir "$view/archives" &&
+sudo bash -ec '
+  set -a
+  source /etc/borg/dayo.env
+  set +a
+  borg mount -o "ro,nodev,nosuid,noexec,allow_other,uid=$SUDO_UID" "$BORG_REPO" "$1"
+' bash "$view/archives" &&
+yazi "$view/archives"
+```
+
+Open an archive by date, then `home/USER`. Use `y` to copy an item and
+`p` to paste it into an empty directory outside the mount. Verify the copy
+before replacing anything. Avoid following links into the live filesystem.
+Do not run Yazi with sudo. Finish copying, quit Yazi and unmount promptly
+in the same shell. A mounted repository can block a scheduled backup.
+
+```sh
+sudo borg umount "$view/archives" && sudo rmdir "$view/archives" "$view"
+```
+
+If the terminal was closed, find the mount with `findmnt -t fuse` and
+set `view` to the matching parent under `/run` before unmounting.
+If busy, leave the mounted directory in all terminals and close viewers.
+
+## Restore one file without Yazi
 
 On desuwa, start a fresh root Bash shell. These settings point to the same
 repository and passphrase file as the service.
@@ -75,11 +113,34 @@ directory, accessible to root. Inspect it before copying anything back.
 For a directory, use its listed path with `borg extract` in a fresh empty
 directory and compare individual files. Never extract over your working tree.
 
+## Recovery materials
+
+The encrypted Borg key lives in the dayo repository (repokey). The
+passphrase is encrypted separately in `secrets/borg-passphrase-desuwa.age`.
+Keep a copy of the checkout off desuwa and retain either enrolled YubiKey
+and its PIN. Ordinary backups need no touch. See [master identities](security.md#secrets-agenix-rekey).
+
+An optional independent export protects against loss of the repository key.
+From the root shell with the settings above, run
+`borg key export "$BORG_REPO" /path/to/private-medium/desuwa.borgkey`
+with a new destination on the chosen medium. The export remains encrypted
+and still requires the original passphrase. Keep it out of Git. Never put
+the decrypted passphrase in a file or command line.
+
 ## After losing desuwa
 
-Recover the checkout with the original encrypted passphrase and use a master
-YubiKey to rekey it for the replacement host. Update the desuwa SSH public
-key on dayo through its NixOS configuration. Confirm dayo's host key and
-mount, load the settings above and list the existing archives. Do not run
-`borg init`. Restore and verify the files before recreating the local list
-and resuming backups.
+1. Restore the checkout containing the original encrypted passphrase and
+   [install desuwa](install.md). With the replacement SSH host public key
+   in the checkout, use an enrolled YubiKey, PIN and touch when the installer
+   rekeys secrets. If doing this manually, use
+   `direnv exec . agenix rekey --add-to-git`. Do not generate a new passphrase.
+2. Update [dayo](../hosts/dayo/README.md#updates-and-deployment) from that
+   checkout so its Borg account accepts the replacement SSH key. Verify
+   the server key and backup mount. Leave the local paths list absent until
+   the data is restored so the timer cannot prune archives.
+3. On desuwa load the settings above and run `borg list --short`. Never
+   initialize a replacement repository over the existing one. If the
+   repository key itself is missing, recover from an independent export
+   before proceeding.
+4. Restore into an empty directory and verify the files, including external
+   assets. Recreate the local list, run the job and check the new archive.

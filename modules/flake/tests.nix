@@ -209,6 +209,25 @@ in
         unit = config.systemd.user.services.steam-headless;
       in
       {
+        "test catches up missed backups and keeps all archives from the last day" = {
+          expr = {
+            inherit (config.systemd.timers.borgbackup-job-dayo.timerConfig) OnCalendar Persistent;
+            inherit (config.services.borgbackup.jobs.dayo.prune) keep;
+            inherit (config.systemd.services.borgbackup-job-dayo) onFailure;
+          };
+          expected = {
+            OnCalendar = "*-*-* 00/3:00:00";
+            Persistent = true;
+            keep = {
+              within = "24H";
+              daily = 7;
+              weekly = 4;
+              monthly = 6;
+            };
+            onFailure = [ "borgbackup-notify.service" ];
+          };
+        };
+
         "test runs Steam only as steamhost, from boot without a login" = {
           expr = {
             inherit (config.users.users.steamhost) linger;

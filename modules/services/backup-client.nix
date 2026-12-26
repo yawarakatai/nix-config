@@ -56,12 +56,33 @@ in
       done <<< "$names"
     '';
     compression = "auto,zstd";
-    startAt = "daily";
+    startAt = "*-*-* 00/3:00:00";
     persistentTimer = true;
     prune.keep = {
+      within = "24H";
       daily = 7;
       weekly = 4;
       monthly = 6;
     };
+  };
+
+  systemd.services.borgbackup-job-dayo.onFailure = [ "borgbackup-notify.service" ];
+  systemd.services.borgbackup-notify = {
+    description = "Notify the desktop when the dayo backup fails";
+    serviceConfig = {
+      Type = "oneshot";
+      User = username;
+      NoNewPrivileges = true;
+    };
+    script = ''
+      bus=/run/user/$(id -u)/bus
+      # The persistent timer can fire before the desktop session exists.
+      if [ -S "$bus" ]; then
+        export DBUS_SESSION_BUS_ADDRESS="unix:path=$bus"
+        ${pkgs.libnotify}/bin/notify-send -u critical -a Borg \
+          "dayo へのバックアップに失敗しました" \
+          "systemctl status borgbackup-job-dayo.service で確認してください"
+      fi
+    '';
   };
 }
