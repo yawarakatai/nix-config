@@ -7,16 +7,16 @@
 }:
 
 let
-  version = "0.177.4";
+  version = "0.180.0";
   platform =
     {
       x86_64-linux = {
         target = "x86_64-unknown-linux-musl";
-        hash = "sha256-2ufKR/nNKDXE5tfI+E2Pnc82M7Ti9V93KXxA13CM1ls=";
+        hash = "sha256-3Ml6vAo29XfJcF+ZBuP9+wQVYTidrPHh7Rjj8J8BKKE=";
       };
       aarch64-linux = {
         target = "aarch64-unknown-linux-musl";
-        hash = "sha256-6TohP5Hl3mb+dx9UMyOumaF/OU4m8AhunVMyvKTJUQ8=";
+        hash = "sha256-WDk7d7W5boz9txPAleAi0diugw6ySk/shX5d46HZ/Bo=";
       };
     }
     .${stdenv.hostPlatform.system};
