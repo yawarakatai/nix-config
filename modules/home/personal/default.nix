@@ -6,6 +6,7 @@
 }:
 {
   programs.ghostty.settings = {
+    quick-terminal-screen = "mouse";
     quick-terminal-position = "right";
     quick-terminal-size = "40%";
     quick-terminal-autohide = true;
