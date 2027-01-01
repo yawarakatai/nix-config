@@ -7,8 +7,8 @@
   programs.btop.package = pkgs.btop-cuda;
 
   home.packages = [
-    pkgs.lutris
     pkgs.orca-slicer
+    pkgs.pixelorama
   ];
 
   imports = [
